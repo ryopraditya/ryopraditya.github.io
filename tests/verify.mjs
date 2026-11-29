@@ -5,8 +5,10 @@ import { fileURLToPath } from "node:url";
 
 import {
   PROFILE,
+  COUNTERS,
   COMPETENCIES,
   PROJECTS,
+  OTHER_PROJECTS,
   LAB_BUCKETS,
   LAB_DOCUMENTS,
   LAB_QUIZ,
@@ -29,17 +31,21 @@ const requiredIds = [
   "theme-label",
   "menu-toggle",
   "nav-links",
-  "rotating-role",
   "hero-summary",
+  "hero-cv-btn",
   "metrics-strip",
+  "kompetensi",
   "comp-tablist",
   "comp-panel",
   "projects-grid",
+  "other-projects",
+  "studi-rapps",
   "tab-btn-sort",
   "tab-btn-quiz",
   "lab-view-sort",
   "lab-view-quiz",
   "timeline-list",
+  "belajar",
   "learning-board",
   "study-notes",
   "contact-email-link",
@@ -62,10 +68,38 @@ for (const id of requiredIds) {
   assert.ok(html.includes(`id="${id}"`), `Missing DOM id="${id}" in index.html`);
 }
 
-// 2. Verify APD Rapor is the sole featured flagship & RAPPS has safe framing
-const featured = PROJECTS.filter((p) => p.featured);
-assert.equal(featured.length, 1, "Exactly one project should be featured");
-assert.equal(featured[0].id, "apd-rapor", "APD Rapor must be the flagship featured project");
+// 2. Verify 4 flagship projects, 3 other projects, counters, nav, and privacy terms
+assert.equal(PROJECTS.length, 4, "Should have 4 flagship projects");
+assert.deepEqual(
+  PROJECTS.map((p) => p.id),
+  ["rapps", "apd-rapor", "marimain", "generator-soal"],
+  "Projects must follow exact order"
+);
+for (const p of PROJECTS) {
+  assert.equal(p.chips.length, 3, `Project ${p.id} must have 3 tech chips`);
+  assert.ok(p.title && p.desc, `Project ${p.id} missing title or desc`);
+  assert.ok(p.caseLink || p.caseStudy || p.demoUrl, `Project ${p.id} needs action`);
+}
+assert.equal(
+  PROJECTS.find((p) => p.id === "marimain").demoUrl,
+  "https://mari-main.web.app",
+  "MariMain demoUrl mismatch"
+);
+assert.equal(OTHER_PROJECTS.length, 3, "Should have 3 other projects");
+
+assert.equal(COUNTERS.length, 4, "Should have 4 counter configs");
+for (const c of COUNTERS) {
+  assert.ok(c.value === null || typeof c.value === "number", `Counter ${c.key} must be null or number`);
+}
+
+const navMatches = html.match(/<li><a href="#/g) || [];
+assert.equal(navMatches.length, 5, "Navigation should have 5 items");
+assert.ok(html.includes("Data contoh untuk edukasi; rujuk peraturan resmi ANRI/instansi."));
+assert.ok(html.includes("Ryo Praditya Hendrinata, S.Pd."));
+
+const careerGoalRe = /profesi Arsiparis|Persiapan Fungsional Arsiparis|calon arsiparis/i;
+assert.ok(!careerGoalRe.test(html), "Career goal phrasing still present in index.html");
+assert.ok(!careerGoalRe.test(dataJs), "Career goal phrasing still present in js/data.js");
 
 const forbiddenPublicTerms = [/\butang\b/i, /\bcicilan\b/i, /\bkreditor\b/i, /\b2002\b/];
 for (const re of forbiddenPublicTerms) {

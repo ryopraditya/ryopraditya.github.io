@@ -4,27 +4,25 @@
 export const PROFILE = {
   regCode: "REG-PRT/RPH/2026",
   name: "Ryo Praditya Hendrinata",
-  roleTitle: "Penata Informasi & Sistem Dokumen Digital",
-  rotatingRoles: [
-    "Lulusan S-1 Pendidikan Matematika",
-    "Pengembang Sistem Dokumen Terstruktur",
-    "Fokus Tata Kelola Arsip & SRIKANDI"
-  ],
+  roleTitle: "Pendidik Matematika & Pembuat Sistem Digital",
   summary:
-    "Lulusan S-1 Pendidikan Matematika yang terbiasa merapikan data, menyusun administrasi pendidikan, dan membangun aplikasi untuk memastikan setiap dokumen tercatat rapi, tervalidasi, serta mudah ditemukan kembali.",
+    "Saya mengajar matematika dan membangun aplikasi yang merapikan data: dari rapor, kuis, hingga catatan keuangan.",
   domicile: "Provinsi Jambi",
   education: "S-1 Pendidikan Matematika",
   focusTarget: "Tata Kelola Arsip Dinamis, SRIKANDI & Otomasi Dokumen",
   email: "ryopraditya0@gmail.com",
   githubUrl: "https://github.com/ryopraditya",
   linkedinUrl: "", // shortcut: isi URL LinkedIn asli; tombol disembunyikan selama kosong
-  cvPath: "./assets/CV-Ryo-Praditya.pdf",
-  metrics: [
-    { value: "6+", label: "Sistem & perkakas digital dibangun untuk kebutuhan nyata" },
-    { value: "SD–SMA", label: "Pengalaman mengajar & administrasi akademik (Ponpes & Bimbel)" },
-    { value: "100%", label: "Demonstrasi memakai data simulasi demi kerahasiaan informasi" }
-  ]
+  cvPath: "./assets/CV-Ryo-Praditya.pdf"
 };
+
+// Isi angka asli di sini. value: null = item disembunyikan.
+export const COUNTERS = [
+  { key: "projects", value: null, suffix: "", label: "Proyek dirilis" },
+  { key: "teachingYears", value: null, suffix: " tahun", label: "Lama mengajar" },
+  { key: "students", value: null, suffix: "+", label: "Siswa dibimbing" },
+  { key: "rappsMonths", value: null, suffix: " bulan", label: "Memakai RAPPS setiap hari" }
+];
 
 export const COMPETENCIES = [
   {
@@ -87,16 +85,27 @@ export const COMPETENCIES = [
 
 export const PROJECTS = [
   {
+    id: "rapps",
+    code: "ARS-01",
+    name: "RAPPS",
+    stamp: "DIPAKAI HARIAN",
+    title: "Catatan keuangan harian yang aman dengan kunci biometrik dan pengingat jatuh tempo",
+    desc: "Aplikasi Android yang saya bangun dan pakai sendiri untuk mencatat transaksi, memantau tagihan, dan mengingatkan jatuh tempo.",
+    chips: ["Kotlin", "Jetpack Compose", "Firebase"],
+    demoUrl: null,
+    caseLink: "#studi-rapps",
+    caseStudy: null
+  },
+  {
     id: "apd-rapor",
-    code: "ARS-01/DOK",
-    featured: true,
-    stamp: "UNGGULAN UTAMA",
-    title: "APD Rapor — Sistem Manajemen & Penerbitan Dokumen Rapor",
-    stack: ["Web App", "Otomasi PDF", "Kontrol Akses Akun", "Vercel"],
-    shortDesc:
-      "Sistem pengelolaan data hasil belajar yang mengubah pencatatan manual rawan tercecer menjadi alur tervalidasi hingga menghasilkan dokumen rapor PDF resmi siap cetak dan arsip.",
-    archiveBridge:
-      "Relevansi Kearsipan: Mencerminkan siklus penciptaan naskah resmi—mulai dari standarisasi metadata, validasi isi, pembatasan akses akun, hingga keluaran dokumen siap pemberkasan.",
+    code: "ARS-02",
+    name: "APD Rapor",
+    stamp: "DOKUMEN RESMI",
+    title: "Dari input nilai manual ke rapor PDF siap cetak",
+    desc: "Pengajar mengisi nilai lewat form yang divalidasi, lalu sistem menerbitkan rapor PDF dengan format seragam.",
+    chips: ["Web App", "PDF Otomatis", "Vercel"],
+    demoUrl: "https://apd-rapor.vercel.app",
+    caseLink: null,
     caseStudy: {
       problem:
         "Penyusunan rapor bimbingan belajar secara manual di lembar terpisah sering memicu ketidakkonsistenan format, risiko salah ketik nilai, serta sulitnya menelusuri arsip rapor periode sebelumnya.",
@@ -114,20 +123,19 @@ export const PROJECTS = [
   },
   {
     id: "marimain",
-    code: "ARS-02/EDU",
-    featured: false,
-    stamp: "ARSIP AKTIF",
-    title: "MariMain — Platform Evaluasi CBT & Edukasi Interaktif",
-    stack: ["Web & Android", "Bank Soal Terklasifikasi", "Rekap Skor"],
-    shortDesc:
-      "Aplikasi kuis kelas interaktif dan latihan ujian berbasis komputer (CBT) yang mengelola bank soal berdasarkan topik, tingkat kesulitan, dan rekaman sesi pengerjaan.",
-    archiveBridge:
-      "Relevansi Kearsipan: Menunjukkan penataan repositori item berdasarkan skema klasifikasi topik serta kemampuan merancang sarana sosialisasi/pembinaan yang komunikatif.",
+    code: "ARS-03",
+    name: "MariMain",
+    stamp: "EDUKASI",
+    title: "Belajar lewat kuis, duel, dan ujian CBT dalam satu platform",
+    desc: "Bank soal disusun per topik dan dipakai untuk kuis kelas, duel antarsiswa, dan latihan ujian mandiri.",
+    chips: ["Web App", "Android", "Firebase"],
+    demoUrl: "https://mari-main.web.app",
+    caseLink: null,
     caseStudy: {
       problem:
         "Latihan soal konvensional sulit dipantau progresnya secara cepat dan bank soal sering tersebar di banyak file dokumen tanpa pengelompokan yang rapi.",
       solution:
-        "Menyatukan bank soal terklasifikasi dalam satu platform CBT interaktif lengkap dengan mode latihan mandiri, kuis kelas, dan rekapitulasi hasil instan.",
+        "Menyatukan bank soal per topik dalam satu platform dengan mode kuis kelas, duel edukasi, dan ujian CBT mandiri, lengkap dengan rekap hasil instan.",
       workflow: [
         "1. Pengkodean paket soal per mata pelajaran dan subtopik.",
         "2. Penyajian sesi evaluasi terjadwal dengan perhitungan waktu otomatis.",
@@ -138,106 +146,35 @@ export const PROJECTS = [
     }
   },
   {
-    id: "rapps",
-    code: "ARS-03/LOG",
-    featured: false,
-    stamp: "DIPAKAI HARIAN",
-    title: "RAPPS — Pencatatan Rutin, Pengingat Terjadwal & Keamanan Biometrik",
-    stack: ["Android Native", "Kotlin", "Firebase", "Biometric Lock"],
-    shortDesc:
-      "Aplikasi Android pencatatan keuangan pribadi yang dibangun dan dirawat untuk pemakaian harian jangka panjang, dilengkapi pengingat batas waktu otomatis dan kunci sidik jari.",
-    archiveBridge:
-      "Relevansi Kearsipan: Bukti nyata kedisiplinan pencatatan jangka panjang (traceability), kendali jadwal jatuh tempo selaras konsep retensi aktif/inaktif, serta klasifikasi keamanan akses.",
-    caseStudy: {
-      problem:
-        "Catatan transaksi harian dan jadwal kewajiban rutin yang tersebar di pesan singkat atau catatan lepas sulit ditelusuri kembali dan rawan terlewat batas waktunya.",
-      solution:
-        "Membangun aplikasi Android native berbahasa Kotlin dengan pencatatan kronologis bertanggal, alarm pengingat yang tetap aktif setelah perangkat dinyalakan ulang, sinkronisasi akun, dan penguncian biometrik.",
-      workflow: [
-        "1. Registrasi transaksi lengkap dengan atribut waktu, kategori, dan status penyelesaian.",
-        "2. Penjadwalan pengingat otomatis untuk item yang masih berstatus aktif.",
-        "3. Perubahan status ke selesai/arsip riwayat ketika kewajiban tuntas.",
-        "4. Proteksi pembukaan aplikasi menggunakan sensor biometrik pemilik."
-      ],
-      impact:
-        "Digunakan secara konsisten dalam jangka panjang untuk menjaga ketertiban catatan pribadi, sekaligus melatih kebiasaan merawat keandalan sistem dan kerahasiaan data."
-    }
-  },
-  {
-    id: "ruang-hitung",
-    code: "ARS-04/ADM",
-    featured: false,
-    stamp: "TERTIB LOG",
-    title: "Ruang Hitung — Pengelolaan Jadwal, Presensi & Log Mengajar",
-    stack: ["Web App", "Log Harian", "Rekap Administrasi"],
-    shortDesc:
-      "Perkakas administrasi untuk mencatat jadwal pertemuan, daftar hadir, dan jurnal materi harian sehingga seluruh riwayat kegiatan belajar dapat dipertanggungjawabkan.",
-    archiveBridge:
-      "Relevansi Kearsipan: Membiasakan pembuatan jejak rekam aktivitas (audit trail) yang akurat dan kronologis sebagai bukti akuntabilitas kerja.",
-    caseStudy: {
-      problem:
-        "Rekap kehadiran dan materi pertemuan dari banyak kelas/kelompok belajar sering tertukar bila dicatat manual tanpa indeks tanggal dan kelas yang seragam.",
-      solution:
-        "Menyediakan pencatat log pertemuan terstruktur yang mengaitkan jadwal, kehadiran, dan ringkasan materi dalam satu tampilan.",
-      workflow: [
-        "1. Pemilihan jadwal kelas aktif.",
-        "2. Pencatatan presensi dan pokok bahasan pertemuan.",
-        "3. Rekapitulasi berkala untuk laporan evaluasi."
-      ],
-      impact:
-        "Menertibkan administrasi pengajaran rutin 5 hari sepekan tanpa catatan yang hilang."
-    }
-  },
-  {
     id: "generator-soal",
-    code: "ARS-05/OTO",
-    featured: false,
+    code: "ARS-04",
+    name: "Generator Soal",
     stamp: "OTOMASI",
-    title: "Generator Naskah Dokumen Terstruktur (Python)",
-    stack: ["Python", "Templating Dokumen", "Pemrosesan Batch"],
-    shortDesc:
-      "Skrip otomasi untuk menyusun paket naskah soal dan lembar pembahasan secara konsisten dari sumber data terstruktur tanpa pemformatan manual berulang.",
-    archiveBridge:
-      "Relevansi Kearsipan: Sangat berguna untuk otomasi pembuatan daftar berkas, kartu kendali, pelabelan boks arsip, maupun rekapitulasi inventaris dokumen.",
+    title: "Penyusunan soal matematika dan tabel statistik otomatis ke Word dan PDF",
+    desc: "Skrip Python yang merakit paket soal, pembahasan, dan tabel statistik dari data terstruktur, tanpa format manual berulang.",
+    chips: ["Python", "Word", "PDF"],
+    demoUrl: null,
+    caseLink: null,
     caseStudy: {
       problem:
-        "Pembuatan puluhan variasi paket dokumen secara salin-tempel memakan waktu lama dan sering merusak penomoran.",
+        "Menyusun puluhan paket soal dan tabel statistik dengan salin-tempel memakan waktu dan sering merusak penomoran.",
       solution:
-        "Menulis skrip Python untuk membaca bank data terstruktur dan merakit naskah siap pakai secara otomatis dengan penomoran presisi.",
+        "Skrip Python membaca bank soal dan data terstruktur, lalu merakit dokumen Word dan PDF siap pakai dengan penomoran yang konsisten.",
       workflow: [
-        "1. Pembacaan sumber data terstruktur.",
-        "2. Validasi kelengkapan atribut tiap butir.",
-        "3. Ekspor otomatis ke dokumen berformat seragam."
+        "1. Membaca bank soal dan data statistik terstruktur.",
+        "2. Memeriksa kelengkapan tiap butir soal.",
+        "3. Menyusun tabel statistik secara otomatis.",
+        "4. Mengekspor ke Word dan PDF dengan format seragam."
       ],
-      impact:
-        "Mengurangi kesalahan penomoran manusia dan mempercepat produksi dokumen pembelajaran."
-    }
-  },
-  {
-    id: "latihan-casn",
-    code: "ARS-06/ASN",
-    featured: false,
-    stamp: "PERSIAPAN ASN",
-    title: "Ruang Latihan Mandiri Seleksi CASN",
-    stack: ["Simulasi CAT", "Manajemen Waktu", "Evaluasi Skor"],
-    shortDesc:
-      "Sarana latihan mandiri materi seleksi kompetensi dasar (TWK, TIU, TKP) untuk memantau kesiapan skor dan ketepatan manajemen waktu pengerjaan.",
-    archiveBridge:
-      "Relevansi Kearsipan: Menunjukkan keseriusan memahami nilai dasar ASN BerAKHLAK, wawasan kebangsaan, dan ketelitian kerja di bawah batas waktu.",
-    caseStudy: {
-      problem:
-        "Latihan soal tanpa pencatatan riwayat skor per subtes membuat area kelemahan sulit dianalisis secara objektif.",
-      solution:
-        "Menyusun simulasi latihan berwaktu dengan rekap nilai per kategori soal agar evaluasi belajar berbasis data.",
-      workflow: [
-        "1. Pengerjaan paket latihan berbatas waktu.",
-        "2. Perhitungan skor otomatis sesuai bobot subtes.",
-        "3. Analisis topik yang perlu diperkuat."
-      ],
-      impact:
-        "Membantu menjaga ritme belajar harian secara terukur menjelang tahapan seleksi."
+      impact: "Produksi paket soal lebih cepat dan kesalahan penomoran berkurang."
     }
   }
+];
+
+export const OTHER_PROJECTS = [
+  { code: "ARS-05", name: "Ruang Hitung", desc: "Pencatat jadwal les, presensi, dan log harian mengajar dalam satu tempat." },
+  { code: "ARS-06", name: "Platform Latihan CPNS/CASN", desc: "Latihan soal TWK, TIU, dan TKP berbatas waktu dengan rekap skor per subtes." },
+  { code: "ARS-07", name: "MariMain Couple", desc: "Proyek sampingan dari MariMain berupa permainan kuis untuk dimainkan berdua." }
 ];
 
 export const LAB_BUCKETS = [
@@ -415,10 +352,10 @@ export const LAB_QUIZ = [
 export const TIMELINE = [
   {
     period: "2026 — Sekarang",
-    title: "Pendalaman Kearsipan Nasional, Aplikasi SRIKANDI & Pengembangan Lab Arsip",
-    org: "Belajar Mandiri Terarah · Persiapan Fungsional Arsiparis",
+    title: "Belajar Kearsipan & Dokumen Digital",
+    org: "Belajar mandiri",
     detail:
-      "Mempelajari regulasi kearsipan (UU 43/2009, PP 28/2012, PermenPANRB 1/2023), mendalami empat instrumen pengelolaan arsip dinamis (TND, Klasifikasi, JRA, SKKAAD), serta membangun simulasi klasifikasi berkas UPT Kehutanan."
+      "Mempelajari UU No. 43/2009, PP No. 28/2012, instrumen arsip dinamis (tata naskah, klasifikasi, JRA, klasifikasi akses), dan alur kerja SRIKANDI. Lab Arsip di situs ini adalah latihannya."
   },
   {
     period: "Pengembangan Sistem Digital",

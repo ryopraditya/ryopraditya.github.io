@@ -1,7 +1,9 @@
 import {
   PROFILE,
+  COUNTERS,
   COMPETENCIES,
   PROJECTS,
+  OTHER_PROJECTS,
   LAB_BUCKETS,
   LAB_DOCUMENTS,
   LAB_QUIZ,
@@ -52,32 +54,40 @@ function initChrome() {
       menuBtn.setAttribute("aria-expanded", "false");
     });
   });
-
-  // Subtle role badge rotation (skipped under prefers-reduced-motion)
-  const roleEl = document.getElementById("rotating-role");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduced && PROFILE.rotatingRoles.length > 1) {
-    let idx = 0;
-    setInterval(() => {
-      idx = (idx + 1) % PROFILE.rotatingRoles.length;
-      roleEl.textContent = PROFILE.rotatingRoles[idx];
-    }, 3600);
-  }
 }
 
-/* 2. Hero Metrics & Profile Links */
+/* 2. Hero Counters & Profile Links */
 function renderProfile() {
-  document.getElementById("hero-summary").textContent = PROFILE.summary;
   const strip = document.getElementById("metrics-strip");
-  strip.innerHTML = PROFILE.metrics
+  const items = COUNTERS.filter((c) => typeof c.value === "number");
+  strip.hidden = items.length === 0;
+  strip.innerHTML = items
     .map(
-      (m) => `
+      (c) => `
       <div class="metric-item">
-        <span class="metric-num">${escapeHtml(m.value)}</span>
-        <span class="metric-label">${escapeHtml(m.label)}</span>
+        <span class="metric-num" aria-hidden="true" data-target="${c.value}" data-suffix="${escapeHtml(c.suffix)}">0${escapeHtml(c.suffix)}</span>
+        <span class="sr-only">${c.value}${escapeHtml(c.suffix)}</span>
+        <span class="metric-label">${escapeHtml(c.label)}</span>
       </div>`
     )
     .join("");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  strip.querySelectorAll("[data-target]").forEach((el) => {
+    const target = Number(el.dataset.target);
+    const suffix = el.dataset.suffix;
+    if (reduced) {
+      el.textContent = target + suffix;
+      return;
+    }
+    const start = performance.now();
+    const dur = 1200;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
 
   const emailLink = document.getElementById("contact-email-link");
   emailLink.textContent = PROFILE.email;
@@ -160,56 +170,65 @@ function initProjects() {
 
   grid.innerHTML = PROJECTS.map(
     (p) => `
-    <article class="folder-card ${p.featured ? "featured" : ""}">
-      <div class="folder-tab">${escapeHtml(p.code)}</div>
+    <article class="folder-card">
+      <div class="folder-tab">${escapeHtml(p.code)} · ${escapeHtml(p.name)}</div>
       <div>
         <div class="folder-top">
-          <h3 style="margin: 0;">${escapeHtml(p.title)}</h3>
-          <span class="stamp-badge ${p.featured ? "orange" : ""}">${escapeHtml(p.stamp)}</span>
+          <span class="project-name">${escapeHtml(p.name)}</span>
+          <span class="stamp-badge">${escapeHtml(p.stamp)}</span>
         </div>
-        <p class="folder-desc">${escapeHtml(p.shortDesc)}</p>
-        <div class="archive-bridge">
-          ${escapeHtml(p.archiveBridge)}
-        </div>
+        <h3 class="project-title">${escapeHtml(p.title)}</h3>
+        <p class="folder-desc">${escapeHtml(p.desc)}</p>
       </div>
       <div class="folder-footer">
         <div class="chip-row" style="margin-top: 0;">
-          ${p.stack.map((s) => `<span class="chip">${escapeHtml(s)}</span>`).join("")}
+          ${p.chips.map((s) => `<span class="chip">${escapeHtml(s)}</span>`).join("")}
         </div>
-        <button
-          type="button"
-          class="btn ${p.featured ? "btn-primary" : "btn-secondary"}"
-          data-open-case="${escapeHtml(p.id)}"
-        >
-          Buka Studi Kasus
-        </button>
+        <div class="card-actions">
+          ${
+            p.demoUrl
+              ? `<a class="btn btn-secondary" href="${escapeHtml(p.demoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Buka demo ${escapeHtml(p.name)} di tab baru">Demo</a>`
+              : ""
+          }
+          ${
+            p.caseLink
+              ? `<a class="btn btn-primary" href="${escapeHtml(p.caseLink)}">Studi Kasus</a>`
+              : p.caseStudy
+                ? `<button type="button" class="btn btn-primary" data-open-case="${escapeHtml(p.id)}" aria-label="Buka studi kasus ${escapeHtml(p.name)}">Studi Kasus</button>`
+                : ""
+          }
+        </div>
       </div>
     </article>`
   ).join("");
 
+  document.getElementById("other-projects").innerHTML = OTHER_PROJECTS.map(
+    (o) => `<li><span class="chip">${escapeHtml(o.code)}</span> <strong>${escapeHtml(o.name)}</strong>: ${escapeHtml(o.desc)}</li>`
+  ).join("");
+
   function openModal(projectId, triggerEl) {
     const proj = PROJECTS.find((item) => item.id === projectId);
-    if (!proj) return;
+    if (!proj || !proj.caseStudy) return;
     lastTrigger = triggerEl;
     modalCode.textContent = `${proj.code} · STUDI KASUS`;
-    modalTitle.textContent = proj.title;
+    modalTitle.textContent = proj.name;
     modalContent.innerHTML = `
       <div class="case-block">
-        <h4>1. Masalah di Lapangan</h4>
+        <h3>1. Masalah di Lapangan</h3>
         <p>${escapeHtml(proj.caseStudy.problem)}</p>
       </div>
       <div class="case-block">
-        <h4>2. Solusi Sistem yang Dibangun</h4>
+        <h3>2. Solusi Sistem yang Dibangun</h3>
         <p>${escapeHtml(proj.caseStudy.solution)}</p>
       </div>
       <div class="case-block">
-        <h4>3. Alur Pengelolaan Informasi</h4>
+        <h3>3. Alur Pengelolaan Informasi</h3>
         <ul>
           ${proj.caseStudy.workflow.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
         </ul>
       </div>
       <div class="case-block">
-        <h4>4. Dampak &amp; Kepatuhan Privasi</h4>
+        <h3>4. Dampak &amp; Kepatuhan Privasi</h3>
         <p>${escapeHtml(proj.caseStudy.impact)}</p>
       </div>
     `;
