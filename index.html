@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryo Praditya Hendrinata — Penata Informasi &amp; Sistem Dokumen Digital</title>
+  <meta
+    name="description"
+    content="Portofolio Ryo Praditya Hendrinata, lulusan S-1 Pendidikan Matematika yang membangun sistem pengelolaan dokumen terstruktur dan mendalami kearsipan modern serta SRIKANDI."
+  />
+  <meta property="og:title" content="Ryo Praditya Hendrinata — Ruang Arsip Digital" />
+  <meta
+    property="og:description"
+    content="Dari logika matematika ke ketertiban arsip: sistem dokumen terstruktur, simulasi klasifikasi berkas UPT Kehutanan, dan kuis SRIKANDI."
+  />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f3a5f'/%3E%3Cpath d='M14 20h14l4 5h18v23a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V20z' fill='%23f5efe0'/%3E%3Crect x='20' y='31' width='24' height='4' rx='2' fill='%23b8531e'/%3E%3Crect x='20' y='39' width='16' height='4' rx='2' fill='%233b6947'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("rph_theme");
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke isi utama</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#beranda">
+        <span class="brand-code">ARS-RPH/26</span>
+        <span class="brand-name">Ryo Praditya H.</span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#kompetensi">Kompetensi</a></li>
+          <li><a href="#proyek">Rak Proyek</a></li>
+          <li><a href="#lab-arsip" class="nav-highlight">Lab Arsip</a></li>
+          <li><a href="#perjalanan">Perjalanan</a></li>
+          <li><a href="#belajar">Belajar</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Ganti mode tampilan terang atau gelap"
+        >
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">Gelap</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn menu-btn"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          aria-label="Buka menu navigasi"
+        >
+          ☰ Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO -->
+    <section class="hero" id="beranda">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="archive-tag">BERKAS PROFIL · REG-PRT/RPH/2026</div>
+          <div class="hero-role" id="rotating-role" aria-live="polite">
+            Lulusan S-1 Pendidikan Matematika
+          </div>
+          <h1>Ryo Praditya Hendrinata</h1>
+          <p class="lead" style="font-weight: 700; color: var(--ink); margin-bottom: 10px;">
+            Penata Informasi &amp; Sistem Dokumen Digital
+          </p>
+          <p class="hero-summary" id="hero-summary">
+            Lulusan S-1 Pendidikan Matematika yang terbiasa merapikan data, menyusun administrasi pendidikan, dan membangun aplikasi untuk memastikan setiap dokumen tercatat rapi, tervalidasi, serta mudah ditemukan kembali.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn-forest" href="#lab-arsip">Coba Lab Arsip Interaktif</a>
+            <a class="btn btn-primary" href="#proyek">Buka Rak Proyek</a>
+          </div>
+
+          <div class="metrics-strip" id="metrics-strip"></div>
+        </div>
+
+        <aside class="dossier-card" aria-label="Kartu ringkasan identitas berkas">
+          <div class="dossier-tab">MAP-00 · LEMBAR RINGKAS</div>
+          <div class="dossier-header">
+            <div>
+              <strong style="display: block; font-size: 1.02rem;">Kartu Indeks Profil</strong>
+              <span style="font-size: 0.83rem; color: var(--ink-muted);">Klasifikasi Umum &amp; Teknis</span>
+            </div>
+            <span class="stamp-badge">TERVERIFIKASI</span>
+          </div>
+
+          <ul class="dossier-list">
+            <li>
+              <span class="dossier-key">PENDIDIKAN</span>
+              <span class="dossier-val">S-1 Pendidikan Matematika</span>
+            </li>
+            <li>
+              <span class="dossier-key">DOMISILI</span>
+              <span class="dossier-val">Provinsi Jambi</span>
+            </li>
+            <li>
+              <span class="dossier-key">BIDANG FOKUS</span>
+              <span class="dossier-val">Kearsipan Dinamis, SRIKANDI &amp; Otomasi Dokumen</span>
+            </li>
+            <li>
+              <span class="dossier-key">PENGALAMAN</span>
+              <span class="dossier-val">Pendidik, Administrasi Akademik &amp; Pembangun Aplikasi</span>
+            </li>
+          </ul>
+
+          <div class="privacy-note">
+            <strong>Kepatuhan Kerahasiaan Informasi:</strong> Seluruh demonstrasi proyek dan simulasi berkas di situs ini menggunakan data contoh (<em>dummy</em>) demi melindungi privasi peserta didik maupun data pribadi.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. TENTANG SAYA -->
+    <section id="tentang">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="archive-tag">BAGIAN 01 · LATAR &amp; MOTIVASI</div>
+          <h2>Dari Logika Matematika ke Ketertiban Arsip</h2>
+          <p class="lead">
+            Mengapa lulusan Pendidikan Matematika mendalami profesi Arsiparis? Karena inti keduanya sama: menyusun struktur yang konsisten agar kebenaran data dan bukti pertanggungjawaban selalu terjaga.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-prose">
+            <p>
+              Selama kuliah di <strong>Pendidikan Matematika</strong> serta mengajar di <strong>SMP Pondok Pesantren Al Kautsar Al Islamy</strong> dan bimbingan belajar, saya melihat langsung betapa cepatnya pekerjaan terhambat ketika daftar nilai, presensi, surat, atau berkas evaluasi tercecer tanpa kode dan format yang seragam.
+            </p>
+            <p>
+              Berangkat dari kebutuhan nyata itu, saya membangun berbagai perkakas digital sendiri—mulai dari <strong>APD Rapor</strong> untuk menstandarkan penerbitan rapor PDF berhak akses akun, <strong>Ruang Hitung</strong> untuk rekam jejak kehadiran harian, hingga <strong>RAPPS</strong> untuk pencatatan rutin berproteksi biometrik. Dalam pengembangannya, saya memanfaatkan <em>AI-assisted engineering</em> secara terukur: saya merancang skema data, menetapkan aturan validasi, menguji langsung di lapangan, dan merawat sistemnya.
+            </p>
+            <p>
+              Kini saya mengarahkan kebiasaan berpikir rapi dan kemampuan teknis tersebut ke bidang <strong>kearsipan instansi pemerintah</strong>—mendalami UU No. 43 Tahun 2009, tata kelola berkas unit kerja teknis (termasuk UPT Kehutanan), serta alur kerja aplikasi <strong>SRIKANDI</strong>.
+            </p>
+          </div>
+
+          <div class="values-box">
+            <h3>Prinsip Kerja Utama</h3>
+            <div class="value-pill-list">
+              <div class="value-item">
+                <strong>1. Ketelitian &amp; Keterlacakan (Traceability)</strong>
+                <span>Setiap dokumen harus jelas asal-usul, penomoran, kurun waktu, dan status retensinya.</span>
+              </div>
+              <div class="value-item">
+                <strong>2. Kerahasiaan &amp; Klasifikasi Akses</strong>
+                <span>Membedakan informasi terbuka dan terbatas; membiasakan kontrol akses akun dan sanitasi data publik.</span>
+              </div>
+              <div class="value-item">
+                <strong>3. Komunikatif dalam Pembinaan</strong>
+                <span>Terbiasa mendampingi pengguna memahami prosedur baru secara sabar dan runtut berkat latar pendidik.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PETA KOMPETENSI -->
+    <section id="kompetensi">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="archive-tag">BAGIAN 02 · PEMETAAN FUNGSIONAL</div>
+          <h2>Peta Kompetensi terhadap 4 Tugas Pokok Arsiparis</h2>
+          <p class="lead">
+            Pilih salah satu ruang lingkup tugas Jabatan Fungsional Arsiparis di bawah untuk melihat bukti pengalaman nyata dan status kesiapan belajar saya secara transparan.
+          </p>
+        </div>
+
+        <div class="comp-layout">
+          <div class="comp-tabs" id="comp-tablist" role="tablist" aria-label="Empat tugas pokok Arsiparis"></div>
+          <div class="comp-detail" id="comp-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RAK PROYEK -->
+    <section id="proyek">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="archive-tag">BAGIAN 03 · ETALASE KARYA</div>
+          <h2>Rak Map Proyek &amp; Sistem Dokumen</h2>
+          <p class="lead">
+            Setiap proyek dibingkai dari masalah nyata di lapangan: mengubah catatan lepas menjadi dokumen tervalidasi, terindeks, dan aman diakses.
+          </p>
+        </div>
+
+        <div class="folder-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. LAB ARSIP INTERAKTIF -->
+    <section id="lab-arsip">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="archive-tag">BAGIAN 04 · LABORATORIUM KEARSIPAN</div>
+          <h2>Lab Arsip Interaktif: Praktik Klasifikasi &amp; Regulasi</h2>
+          <p class="lead">
+            Dua simulasi ringan yang saya rancang sebagai sarana belajar aktif: pemberkasan naskah dinas pada konteks Balai/UPT Kementerian Kehutanan serta kuis dasar UU 43/2009 &amp; SRIKANDI.
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-switcher" role="tablist" aria-label="Pilih simulasi Lab Arsip">
+            <button
+              type="button"
+              class="lab-switch-btn"
+              id="tab-btn-sort"
+              role="tab"
+              aria-selected="true"
+              aria-controls="lab-view-sort"
+            >
+              🗂️ Simulasi 1: Tata Arsip UPT Kehutanan
+            </button>
+            <button
+              type="button"
+              class="lab-switch-btn"
+              id="tab-btn-quiz"
+              role="tab"
+              aria-selected="false"
+              aria-controls="lab-view-quiz"
+            >
+              📝 Simulasi 2: Kuis Kearsipan &amp; SRIKANDI
+            </button>
+          </div>
+
+          <div class="lab-body" id="lab-view-sort" role="tabpanel" aria-labelledby="tab-btn-sort"></div>
+          <div class="lab-body" id="lab-view-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PERJALANAN -->
+    <section id="perjalanan">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="archive-tag">BAGIAN 05 · RIWAYAT &amp; REKAM JEJAK</div>
+          <h2>Perjalanan Pendidikan, Mengajar &amp; Administrasi</h2>
+          <p class="lead">
+            Rangkaian pengalaman yang membentuk ketelitian kerja harian, komunikasi pembinaan, dan kebiasaan menata dokumen.
+          </p>
+        </div>
+
+        <div class="timeline" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- 7. PAPAN BELAJAR KEARSIPAN -->
+    <section id="belajar">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="archive-tag">BAGIAN 06 · PENGEMBANGAN KOMPETENSI</div>
+          <h2>Papan Progres Belajar Mandiri Kearsipan</h2>
+          <p class="lead">
+            Karena berasal dari disiplin Pendidikan Matematika, saya menyusun peta belajar regulasi dan teknis kearsipan secara terbuka dan terukur.
+          </p>
+        </div>
+
+        <div class="board-grid" id="learning-board"></div>
+
+        <div class="notes-accordion" id="study-notes" aria-label="Catatan ringkas belajar kearsipan"></div>
+      </div>
+    </section>
+
+    <!-- 8. KONTAK -->
+    <section id="kontak">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="archive-tag">BAGIAN 07 · KORESPONDENSI</div>
+          <h2>Kontak Profesional &amp; Ringkasan CV</h2>
+          <p class="lead">
+            Terbuka untuk diskusi seputar pengelolaan dokumen digital, inovasi kearsipan unit kerja, maupun kelengkapan berkas profesional.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Informasi Korespondensi</h3>
+            <p style="color: var(--ink-muted); font-size: 0.94rem;">
+              Demi keamanan data pribadi di ruang publik, nomor telepon pribadi tidak dicantumkan secara terbuka dan hanya disertakan pada berkas lamaran resmi.
+            </p>
+            <ul class="dossier-list" style="margin: 18px 0;">
+              <li>
+                <span class="dossier-key">NAMA</span>
+                <span class="dossier-val">Ryo Praditya Hendrinata, S.Pd.</span>
+              </li>
+              <li>
+                <span class="dossier-key">LOKASI</span>
+                <span class="dossier-val">Provinsi Jambi, Indonesia</span>
+              </li>
+              <li>
+                <span class="dossier-key">SUREL</span>
+                <span class="dossier-val"><a id="contact-email-link" href="mailto:ryopraditya.contact@example.com">ryopraditya.contact@example.com</a></span>
+              </li>
+            </ul>
+
+            <div class="btn-row">
+              <a class="btn btn-primary" id="cv-download-btn" href="#kontak">Ringkasan CV (Segera Hadir)</a>
+              <a class="btn btn-secondary" id="github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn btn-secondary" id="linkedin-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+
+          <form class="contact-card" id="contact-form">
+            <h3>Kirim Pesan Singkat</h3>
+            <div class="form-field">
+              <label for="sender-name">Nama / Instansi</label>
+              <input id="sender-name" name="name" type="text" required placeholder="Contoh: Tim SDM / Rekan Diskusi" />
+            </div>
+            <div class="form-field">
+              <label for="sender-subject">Perihal Surat</label>
+              <input id="sender-subject" name="subject" type="text" required placeholder="Contoh: Diskusi Portofolio Arsiparis" />
+            </div>
+            <div class="form-field">
+              <label for="sender-message">Isi Pesan</label>
+              <textarea id="sender-message" name="message" rows="3" required placeholder="Tuliskan pesan singkat Anda..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-forest" style="width: 100%;">
+              Siapkan Draf Email
+            </button>
+            <p id="form-status" style="margin: 10px 0 0; font-size: 0.84rem; color: var(--forest);" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Ryo Praditya Hendrinata · Ruang Arsip Digital (Versi 1.0)</span>
+      <span>Dibangun ringan, aksesibel, dan patuh pelindungan data pribadi.</span>
+    </div>
+  </footer>
+
+  <!-- MODAL STUDI KASUS PROYEK -->
+  <div
+    class="modal-backdrop"
+    id="case-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <span class="archive-tag" id="modal-code" style="margin-bottom: 6px;">ARS-01</span>
+          <h3 id="modal-title" style="margin: 0;">Judul Proyek</h3>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Tutup jendela studi kasus">
+          ✕ Tutup
+        </button>
+      </div>
+      <div class="case-grid" id="modal-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
