@@ -18,10 +18,10 @@ export const PROFILE = {
 
 // Isi angka asli di sini. value: null = item disembunyikan.
 export const COUNTERS = [
-  { key: "projects", value: null, suffix: "", label: "Proyek dirilis" },
-  { key: "teachingYears", value: null, suffix: " tahun", label: "Lama mengajar" },
-  { key: "students", value: null, suffix: "+", label: "Siswa dibimbing" },
-  { key: "rappsMonths", value: null, suffix: " bulan", label: "Memakai RAPPS setiap hari" }
+  { key: "projects", value: 4, suffix: "", label: "Proyek dirilis" },
+  { key: "teachingYears", value: 2, suffix: " tahun", label: "Lama mengajar" },
+  { key: "students", value: 80, suffix: "+", label: "Siswa dibimbing" },
+  { key: "rappsMonths", value: 5, suffix: " bulan", label: "Memakai RAPPS setiap hari" }
 ];
 
 export const COMPETENCIES = [
@@ -367,14 +367,14 @@ export const TIMELINE = [
   {
     period: "Pengalaman Pendidik & Administrasi Akademik",
     title: "Pengajar Matematika SMP & Pembimbing Belajar (SD–SMA)",
-    org: "Ponpes Al Kautsar Al Islamy & Bimbingan Belajar Privat",
+    org: "Ponpes Al Kautsar Al Islamy Tebo & Bimbel APD Private",
     detail:
       "Mengajar secara terjadwal sekaligus mengelola administrasi pembelajaran: penyusunan perangkat ajar, rekapitulasi daftar hadir, bank soal evaluasi, pengolahan nilai, hingga pelaporan rapor secara tertib."
   },
   {
     period: "Pendidikan Tinggi",
     title: "Sarjana Pendidikan (S-1) — Pendidikan Matematika",
-    org: "Perguruan Tinggi Terakreditasi",
+    org: "Universitas Negeri Padang (UNP) · 2021–2025",
     detail:
       "Membentuk fondasi berpikir deduktif, logika himpunan & klasifikasi, statistika deskriptif, ketelitian pengolahan angka, serta kemampuan mengomunikasikan konsep secara sistematis."
   }

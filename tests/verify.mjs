@@ -161,8 +161,19 @@ const requiredFiles = [
 for (const rel of requiredFiles) {
   assert.ok(fs.existsSync(path.join(rootDir, rel)), `Missing required file ${rel}`);
 }
-const pdfHeader = fs.readFileSync(path.join(rootDir, "assets/CV-Ryo-Praditya.pdf"), "latin1").slice(0, 4);
-assert.equal(pdfHeader, "%PDF", "CV placeholder must be a valid PDF file");
+const pdfBuf = fs.readFileSync(path.join(rootDir, "assets/CV-Ryo-Praditya.pdf"));
+const pdfLatin = pdfBuf.toString("latin1");
+assert.equal(pdfLatin.slice(0, 4), "%PDF", "CV must be a valid PDF file");
+assert.ok(pdfBuf.length < 500000, "CV PDF should stay under 500 KB");
+for (const bad of ["0821761016301", "Giriwinangun", "HENRINATA", "Excell", "Matemaatika"]) {
+  assert.ok(!pdfLatin.includes(bad), `Forbidden sensitive/typo string "${bad}" found in CV PDF`);
+}
+
+assert.deepEqual(
+  COUNTERS.map((c) => c.value),
+  [4, 2, 80, 5],
+  "COUNTERS values must match [4, 2, 80, 5]"
+);
 
 assert.equal(
   PROFILE.linkedinUrl,
