@@ -9,7 +9,7 @@
   --primary-ink: #fbf8f1;
   --forest: #3b6947;
   --forest-soft: #e2ede4;
-  --stamp: #b8531e;
+  --stamp: #a24515;
   --stamp-soft: #f9e6db;
   --border: #d5cab2;
   --border-strong: #b8aa8d;
@@ -79,7 +79,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
-select:focus-visible {
+summary:focus-visible {
   outline: 2.5px solid var(--stamp);
   outline-offset: 2px;
 }
@@ -106,6 +106,8 @@ select:focus-visible {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 0 24px;
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
 }
 
 /* Header & Navigation */
@@ -352,6 +354,10 @@ h3 {
 .btn-forest {
   background: var(--forest);
   color: #ffffff;
+}
+
+[data-theme="dark"] .btn-forest {
+  color: var(--primary-ink);
 }
 
 /* Hero */
@@ -758,10 +764,6 @@ h3 {
   border: 1px dashed var(--border-strong);
   font-size: 0.86rem;
   margin-bottom: 16px;
-}
-
-.archive-bridge strong {
-  color: var(--forest);
 }
 
 .folder-footer {
@@ -1223,6 +1225,14 @@ h3 {
   *,
   *::before,
   *::after {
+    animation: none !important;
     transition: none !important;
+  }
+  .btn:hover,
+  .folder-card:hover,
+  .bucket-btn:hover,
+  .comp-tab-btn:hover,
+  .icon-btn:hover {
+    transform: none;
   }
 }

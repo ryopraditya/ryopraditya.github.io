@@ -2,26 +2,41 @@
 <html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ryo Praditya Hendrinata — Penata Informasi &amp; Sistem Dokumen Digital</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f5efe0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161a20" media="(prefers-color-scheme: dark)" />
+  <title>Ryo Praditya Hendrinata — Pendidik Matematika &amp; Pembuat Sistem Digital</title>
   <meta
     name="description"
-    content="Portofolio Ryo Praditya Hendrinata, lulusan S-1 Pendidikan Matematika yang membangun sistem pengelolaan dokumen terstruktur dan mendalami kearsipan modern serta SRIKANDI."
+    content="Portofolio Ryo Praditya Hendrinata, pendidik matematika yang membangun sistem digital untuk menata data dan dokumen: rapor otomatis, kuis interaktif, dan Lab Arsip berbasis simulasi."
   />
-  <meta property="og:title" content="Ryo Praditya Hendrinata — Ruang Arsip Digital" />
+  <link rel="canonical" href="https://ryopraditya.github.io/" />
+  <meta property="og:title" content="Ryo Praditya Hendrinata — Pendidik Matematika &amp; Pembuat Sistem Digital" />
   <meta
     property="og:description"
-    content="Dari logika matematika ke ketertiban arsip: sistem dokumen terstruktur, simulasi klasifikasi berkas UPT Kehutanan, dan kuis SRIKANDI."
+    content="Pendidik matematika yang membangun sistem digital untuk menata data dan dokumen. Lihat proyek, studi kasus, dan Lab Arsip interaktif."
   />
   <meta property="og:type" content="website" />
-  <link
-    rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f3a5f'/%3E%3Cpath d='M14 20h14l4 5h18v23a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V20z' fill='%23f5efe0'/%3E%3Crect x='20' y='31' width='24' height='4' rx='2' fill='%23b8531e'/%3E%3Crect x='20' y='39' width='16' height='4' rx='2' fill='%233b6947'/%3E%3C/svg%3E"
+  <meta property="og:url" content="https://ryopraditya.github.io/" />
+  <meta property="og:site_name" content="Ryo Praditya Hendrinata" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:image" content="https://ryopraditya.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ryo Praditya Hendrinata — Pendidik Matematika &amp; Pembuat Sistem Digital" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ryo Praditya Hendrinata — Pendidik Matematika &amp; Pembuat Sistem Digital" />
+  <meta
+    name="twitter:description"
+    content="Pendidik matematika yang membangun sistem digital untuk menata data dan dokumen. Lihat proyek, studi kasus, dan Lab Arsip interaktif."
   />
+  <meta name="twitter:image" content="https://ryopraditya.github.io/assets/og-image.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap"
     rel="stylesheet"
   />
   <script>
@@ -87,7 +102,7 @@
       <div class="wrap hero-grid">
         <div>
           <div class="archive-tag">BERKAS PROFIL · REG-PRT/RPH/2026</div>
-          <div class="hero-role" id="rotating-role" aria-live="polite">
+          <div class="hero-role" id="rotating-role">
             Lulusan S-1 Pendidikan Matematika
           </div>
           <h1>Ryo Praditya Hendrinata</h1>
@@ -241,7 +256,7 @@
               aria-selected="true"
               aria-controls="lab-view-sort"
             >
-              🗂️ Simulasi 1: Tata Arsip UPT Kehutanan
+              <span aria-hidden="true">🗂️</span> Simulasi 1: Tata Arsip UPT Kehutanan
             </button>
             <button
               type="button"
@@ -251,7 +266,7 @@
               aria-selected="false"
               aria-controls="lab-view-quiz"
             >
-              📝 Simulasi 2: Kuis Kearsipan &amp; SRIKANDI
+              <span aria-hidden="true">📝</span> Simulasi 2: Kuis Kearsipan &amp; SRIKANDI
             </button>
           </div>
 
@@ -326,8 +341,8 @@
             </ul>
 
             <div class="btn-row">
-              <a class="btn btn-primary" id="cv-download-btn" href="#kontak">Ringkasan CV (Segera Hadir)</a>
-              <a class="btn btn-secondary" id="github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn btn-primary" id="cv-download-btn" href="./assets/CV-Ryo-Praditya.pdf" download>Unduh CV (PDF)</a>
+              <a class="btn btn-secondary" id="github-link" href="https://github.com/ryopraditya" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a class="btn btn-secondary" id="linkedin-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
           </div>

@@ -27,6 +27,7 @@ function initChrome() {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     themeIcon.textContent = isDark ? "☀" : "☾";
     themeLabel.textContent = isDark ? "Terang" : "Gelap";
+    themeBtn.setAttribute("aria-label", isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap");
   };
   syncThemeLabel();
 
@@ -82,12 +83,14 @@ function renderProfile() {
   emailLink.textContent = PROFILE.email;
   emailLink.href = `mailto:${PROFILE.email}`;
   document.getElementById("github-link").href = PROFILE.githubUrl;
-  document.getElementById("linkedin-link").href = PROFILE.linkedinUrl;
+  const li = document.getElementById("linkedin-link");
+  if (PROFILE.linkedinUrl) li.href = PROFILE.linkedinUrl;
+  else li.hidden = true;
 
   const cvBtn = document.getElementById("cv-download-btn");
   if (PROFILE.cvPath && PROFILE.cvPath !== "#kontak") {
     cvBtn.href = PROFILE.cvPath;
-    cvBtn.textContent = "Unduh CV Arsiparis (PDF)";
+    cvBtn.textContent = "Unduh CV (PDF)";
     cvBtn.setAttribute("download", "");
   } else {
     cvBtn.addEventListener("click", (e) => {
@@ -509,9 +512,9 @@ function renderTimelineAndLearning() {
     </div>`;
 
   document.getElementById("learning-board").innerHTML =
-    renderCol("✅ Sudah Dipelajari", LEARNING_BOARD.done) +
-    renderCol("🔄 Sedang Didalami", LEARNING_BOARD.inProgress) +
-    renderCol("📌 Target Berikutnya", LEARNING_BOARD.planned);
+    renderCol('<span aria-hidden="true">✅</span> Sudah Dipelajari', LEARNING_BOARD.done) +
+    renderCol('<span aria-hidden="true">🔄</span> Sedang Didalami', LEARNING_BOARD.inProgress) +
+    renderCol('<span aria-hidden="true">📌</span> Target Berikutnya', LEARNING_BOARD.planned);
 
   document.getElementById("study-notes").innerHTML = STUDY_NOTES.map(
     (n, idx) => `

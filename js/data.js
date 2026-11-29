@@ -17,8 +17,8 @@ export const PROFILE = {
   focusTarget: "Tata Kelola Arsip Dinamis, SRIKANDI & Otomasi Dokumen",
   email: "ryopraditya0@gmail.com",
   githubUrl: "https://github.com/ryopraditya",
-  linkedinUrl: "https://www.linkedin.com/", // shortcut: arahkan ke profil LinkedIn aktif
-  cvPath: "#kontak", // shortcut: ganti ke "./CV_Ryo_Praditya_Hendrinata_Arsiparis.pdf" saat PDF siap
+  linkedinUrl: "", // shortcut: isi URL LinkedIn asli; tombol disembunyikan selama kosong
+  cvPath: "./assets/CV-Ryo-Praditya.pdf",
   metrics: [
     { value: "6+", label: "Sistem & perkakas digital dibangun untuk kebutuhan nyata" },
     { value: "SD–SMA", label: "Pengalaman mengajar & administrasi akademik (Ponpes & Bimbel)" },

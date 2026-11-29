@@ -97,4 +97,33 @@ assert.ok(LEARNING_BOARD.done.length > 0 && LEARNING_BOARD.inProgress.length > 0
 assert.ok(STUDY_NOTES.length >= 3);
 assert.ok(PROFILE.name.includes("Ryo Praditya Hendrinata"));
 
-console.log("OK: All 5 portfolio & Lab Arsip checks passed.");
+// 6. Verify SEO, meta, OG, CV placeholder, and assets
+const requiredHeadTokens = [
+  'rel="canonical"',
+  'property="og:image"',
+  'name="twitter:card"',
+  'viewport-fit=cover',
+  'assets/favicon.svg',
+  'Unduh CV (PDF)',
+  'https://github.com/ryopraditya'
+];
+for (const token of requiredHeadTokens) {
+  assert.ok(html.includes(token), `Missing required token "${token}" in index.html`);
+}
+const themeColorCount = (html.match(/name="theme-color"/g) || []).length;
+assert.equal(themeColorCount, 2, "Expected 2 theme-color meta tags (light & dark)");
+
+const requiredFiles = [
+  "robots.txt",
+  "sitemap.xml",
+  "assets/og-image.png",
+  "assets/CV-Ryo-Praditya.pdf",
+  "assets/favicon.svg"
+];
+for (const rel of requiredFiles) {
+  assert.ok(fs.existsSync(path.join(rootDir, rel)), `Missing required file ${rel}`);
+}
+const pdfHeader = fs.readFileSync(path.join(rootDir, "assets/CV-Ryo-Praditya.pdf"), "latin1").slice(0, 4);
+assert.equal(pdfHeader, "%PDF", "CV placeholder must be a valid PDF file");
+
+console.log("OK: All portfolio checks passed.");
