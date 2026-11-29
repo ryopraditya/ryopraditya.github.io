@@ -15,7 +15,7 @@ export const PROFILE = {
   domicile: "Provinsi Jambi",
   education: "S-1 Pendidikan Matematika",
   focusTarget: "Tata Kelola Arsip Dinamis, SRIKANDI & Otomasi Dokumen",
-  email: "ryopraditya.contact@example.com", // shortcut: ganti ke email aktif sebelum sebar link publik
+  email: "ryopraditya0@gmail.com",
   githubUrl: "https://github.com/ryopraditya",
   linkedinUrl: "https://www.linkedin.com/", // shortcut: arahkan ke profil LinkedIn aktif
   cvPath: "#kontak", // shortcut: ganti ke "./CV_Ryo_Praditya_Hendrinata_Arsiparis.pdf" saat PDF siap
