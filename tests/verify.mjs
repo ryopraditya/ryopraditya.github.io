@@ -148,6 +148,7 @@ const themeColorCount = (html.match(/name="theme-color"/g) || []).length;
 assert.equal(themeColorCount, 2, "Expected 2 theme-color meta tags (light & dark)");
 
 const requiredFiles = [
+  "README.md",
   "robots.txt",
   "sitemap.xml",
   "assets/og-image.png",
@@ -159,5 +160,9 @@ for (const rel of requiredFiles) {
 }
 const pdfHeader = fs.readFileSync(path.join(rootDir, "assets/CV-Ryo-Praditya.pdf"), "latin1").slice(0, 4);
 assert.equal(pdfHeader, "%PDF", "CV placeholder must be a valid PDF file");
+
+assert.ok(!html.includes('href="#"'), 'Found empty href="#" in index.html');
+assert.ok(!html.includes('href="https://www.linkedin.com/"'), "Found placeholder LinkedIn href in index.html");
+assert.ok(!html.includes("Portofolio Arsiparis"), 'Found "Portofolio Arsiparis" in index.html');
 
 console.log("OK: All portfolio checks passed.");

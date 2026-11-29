@@ -94,8 +94,12 @@ function renderProfile() {
   emailLink.href = `mailto:${PROFILE.email}`;
   document.getElementById("github-link").href = PROFILE.githubUrl;
   const li = document.getElementById("linkedin-link");
-  if (PROFILE.linkedinUrl) li.href = PROFILE.linkedinUrl;
-  else li.hidden = true;
+  if (PROFILE.linkedinUrl) {
+    li.href = PROFILE.linkedinUrl;
+    li.hidden = false;
+  } else {
+    li.hidden = true;
+  }
 
   const cvBtn = document.getElementById("cv-download-btn");
   if (PROFILE.cvPath && PROFILE.cvPath !== "#kontak") {
