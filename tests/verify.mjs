@@ -153,13 +153,28 @@ const requiredFiles = [
   "sitemap.xml",
   "assets/og-image.png",
   "assets/CV-Ryo-Praditya.pdf",
-  "assets/favicon.svg"
+  "assets/favicon.svg",
+  "assets/rapps-1.webp",
+  "assets/rapps-2.webp",
+  "assets/rapps-3.webp"
 ];
 for (const rel of requiredFiles) {
   assert.ok(fs.existsSync(path.join(rootDir, rel)), `Missing required file ${rel}`);
 }
 const pdfHeader = fs.readFileSync(path.join(rootDir, "assets/CV-Ryo-Praditya.pdf"), "latin1").slice(0, 4);
 assert.equal(pdfHeader, "%PDF", "CV placeholder must be a valid PDF file");
+
+assert.equal(
+  PROFILE.linkedinUrl,
+  "https://www.linkedin.com/in/ryo-praditya-hendrinata-5a5a71268",
+  "LinkedIn URL mismatch"
+);
+const imgTags = html.match(/<img\b[^>]*>/g) || [];
+assert.equal(imgTags.length, 3, "Expected 3 RAPPS screenshot <img> tags");
+for (const tag of imgTags) {
+  assert.ok(tag.includes('loading="lazy"'), `Missing loading="lazy" on ${tag}`);
+  assert.ok(/alt="[^"]{10,}"/.test(tag), `Missing descriptive alt on ${tag}`);
+}
 
 assert.ok(!html.includes('href="#"'), 'Found empty href="#" in index.html');
 assert.ok(!html.includes('href="https://www.linkedin.com/"'), "Found placeholder LinkedIn href in index.html");

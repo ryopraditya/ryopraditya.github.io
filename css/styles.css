@@ -1326,19 +1326,14 @@ h3 {
   }
 }
 
-.shot-slot {
-  aspect-ratio: 9 / 19;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 10px;
-  border: 2px dashed var(--border-strong);
-  border-radius: 18px;
+.shot-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
   background: var(--surface);
-  color: var(--ink-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
 }
 
 .case-grid-2 {

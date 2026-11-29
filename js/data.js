@@ -12,7 +12,7 @@ export const PROFILE = {
   focusTarget: "Tata Kelola Arsip Dinamis, SRIKANDI & Otomasi Dokumen",
   email: "ryopraditya0@gmail.com",
   githubUrl: "https://github.com/ryopraditya",
-  linkedinUrl: "", // shortcut: isi URL LinkedIn asli; tombol disembunyikan selama kosong
+  linkedinUrl: "https://www.linkedin.com/in/ryo-praditya-hendrinata-5a5a71268",
   cvPath: "./assets/CV-Ryo-Praditya.pdf"
 };
 
