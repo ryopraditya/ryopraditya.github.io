@@ -2,14 +2,14 @@
 // Ubah teks, tautan demo, atau email langsung di file ini tanpa menyentuh struktur HTML/JS.
 
 export const PROFILE = {
-  regCode: "REG-PRT/RPH/2026",
+  regCode: "STAT-PRT/RPH/2026",
   name: "Ryo Praditya Hendrinata",
-  roleTitle: "Pendidik Matematika & Pembuat Sistem Digital",
+  roleTitle: "Pendidik Matematika & Praktisi Pengolahan Data",
   summary:
-    "Saya mengajar matematika dan membangun aplikasi yang merapikan data: dari rapor, kuis, hingga catatan keuangan.",
+    "Saya mengajar matematika, membersihkan data mentah, dan membangun sistem untuk pengolahan serta publikasi informasi statistik.",
   domicile: "Provinsi Jambi",
   education: "S-1 Pendidikan Matematika",
-  focusTarget: "Tata Kelola Arsip Dinamis, SRIKANDI & Otomasi Dokumen",
+  focusTarget: "Statistik Resmi (UU No. 16/1997), GSBPM & Analisis Data",
   email: "ryopraditya0@gmail.com",
   githubUrl: "https://github.com/ryopraditya",
   linkedinUrl: "https://www.linkedin.com/in/ryo-praditya-hendrinata-5a5a71268",
@@ -26,71 +26,121 @@ export const COUNTERS = [
 
 export const COMPETENCIES = [
   {
-    id: "dinamis",
-    code: "TUGAS-01 · ARSIP DINAMIS",
-    title: "Pengelolaan Arsip Dinamis (Aktif & Inaktif)",
-    readiness: "Sudah Praktik Prinsipnya · Mendalami SRIKANDI",
-    summary:
-      "Menata daur hidup dokumen sejak penciptaan naskah, validasi format, pemberkasan aktif sesuai klasifikasi, hingga pemantauan masa simpan (retensi).",
-    evidences: [
-      "Membangun APD Rapor: mengubah input nilai mentah menjadi dokumen PDF terstandar yang tersimpan rapi per periode belajar.",
-      "Menerapkan pencatatan harian berjangka panjang lengkap dengan penanda tanggal, status, dan pengingat batas waktu otomatis pada aplikasi RAPPS & Ruang Hitung.",
-      "Mendalami alur Tata Naskah Dinas Elektronik (TNDE), pemberkasan aktif, dan pemindahan berkas pada ekosistem aplikasi SRIKANDI."
-    ],
-    tools: ["SRIKANDI (Konsep & Alur)", "Klasifikasi Berkas", "Jadwal Retensi Arsip (JRA)", "Standarisasi PDF"]
-  },
-  {
-    id: "statis",
-    code: "TUGAS-02 · ARSIP STATIS & PRESERVASI",
-    title: "Pengelolaan & Pelestarian Arsip Bernilai Guna Permanen",
-    readiness: "Sedang Mendalami Regulasi ANRI",
-    summary:
-      "Memahami pemilahan arsip yang memiliki nilai guna kesejarahan/pertanggungjawaban nasional serta langkah alih media dan pencadangan digital.",
-    evidences: [
-      "Mempelajari prosedur penilaian dan penyerahan arsip statis berdasarkan UU No. 43 Tahun 2009 dan PP No. 28 Tahun 2012.",
-      "Terbiasa mengelola struktur penyimpanan cloud (Firebase) dan ekspor berkas terstruktur agar rekaman penting tetap utuh lintas perangkat.",
-      "Menyusun simulasi penentuan nasib akhir arsip (Musnah vs Permanen) pada modul kuis di Lab Arsip."
-    ],
-    tools: ["UU No. 43/2009", "PP No. 28/2012", "Alih Media Digital", "Backup Terstruktur"]
-  },
-  {
-    id: "pembinaan",
-    code: "TUGAS-03 · PEMBINAAN KEARSIPAN",
-    title: "Sosialisasi, Pendampingan & Edukasi Unit Pengolah",
-    readiness: "Siap Praktik (Fondasi Mengajar Kuat)",
-    summary:
-      "Arsiparis tidak hanya bekerja di ruang simpan, tetapi juga membimbing unit kerja lain agar tertib memberkaskan surat dan dokumen. Di sinilah latar belakang pendidik memberi nilai tambah langsung.",
-    evidences: [
-      "Pengalaman mengajar Matematika tingkat SMP di Pondok Pesantren Al Kautsar Al Islamy serta bimbingan belajar jenjang SD–SMA.",
-      "Terbiasa menerjemahkan aturan atau rumus yang rumit menjadi panduan langkah-demi-langkah yang mudah dipahami rekan kerja maupun peserta didik.",
-      "Merancang media evaluasi interaktif (MariMain & Lab Arsip) agar sosialisasi aturan tidak terasa kaku."
-    ],
-    tools: ["Komunikasi Teknis", "Pendampingan Pengguna", "Penyusunan Panduan", "Evaluasi Pemahaman"]
-  },
-  {
-    id: "informasi",
-    code: "TUGAS-04 · PENGOLAHAN & AKSES INFORMASI",
-    title: "Indeksasi Metadata, Temu Kembali & Keamanan Akses",
+    id: "persiapan",
+    code: "TUGAS-01 · PERSIAPAN & INSTRUMEN",
+    title: "Persiapan & Desain Instrumen Data",
     readiness: "Sudah Praktik di Sistem Digital",
     summary:
-      "Menyusun atribut metadata dan pembatasan hak akses sehingga arsip yang dibutuhkan dapat ditemukan dalam hitungan detik namun tetap terlindungi dari akses tanpa hak.",
+      "Merancang formulir pencatatan tervalidasi, menyusun aturan konsistensi input agar bebas salah ketik, dan memetakan definisi variabel sebelum pengumpulan data dimulai.",
     evidences: [
-      "Menerapkan autentikasi pengguna dan pembatasan akses berbasis akun pada APD Rapor agar data peserta didik tidak terbuka sembarangan.",
-      "Mengimplementasikan layar kunci biometrik (sidik jari) pada RAPPS sebagai lapisan pelindungan informasi sensitif.",
-      "Mengotomasi penyusunan dokumen berulang menggunakan Python agar penomoran dan struktur naskah konsisten."
+      "Membangun form input nilai tervalidasi pada APD Rapor sehingga data siswa lengkap sebelum dapat dicetak menjadi rapor resmi.",
+      "Merancang skema kategori, jadwal, dan kontrol isian pada platform CBT MariMain serta aplikasi harian RAPPS.",
+      "Mempelajari fase Specify Needs dan Design pada kerangka Generic Statistical Business Process Model (GSBPM)."
     ],
-    tools: ["Indeksasi Metadata", "Kontrol Hak Akses", "Python Otomasi", "Pelindungan Data"]
+    tools: ["Desain Instrumen & Form", "Validasi Input", "Definisi Variabel", "GSBPM (Specify & Design)"]
+  },
+  {
+    id: "validasi",
+    code: "TUGAS-02 · PEMERIKSAAN & VALIDASI",
+    title: "Pemeriksaan, Pembersihan & Kontrol Kualitas Data",
+    readiness: "Sudah Praktik di Proyek Nyata",
+    summary:
+      "Melakukan editing dan cleaning data mentah skala besar: deteksi anomali, penghapusan duplikasi, penstandardisasian kode, serta rekonsiliasi angka lintas sumber.",
+    evidences: [
+      "Membersihkan dan menggabungkan 653.621 baris CSV mentah menjadi 110.534 formasi unik dalam proyek Dashboard Pantau CPNS Mandiri.",
+      "Membangun fitur rekonsiliasi kas pada RAPPS untuk memastikan pencatatan saldo tunai dan digital cocok (selisih Rp 0).",
+      "Merancang Simulasi Validasi Data Pencacahan di Lab Statistik (membedakan Hard Edit vs Soft Edit isian responden)."
+    ],
+    tools: ["Data Cleaning", "Deduplikasi CSV", "Hard & Soft Edit", "Rekonsiliasi Angka"]
+  },
+  {
+    id: "pengolahan",
+    code: "TUGAS-03 · PENGOLAHAN & ANALISIS",
+    title: "Pengolahan & Analisis Kuantitatif",
+    readiness: "Fondasi Matematika Kuat · Terus Diasah",
+    summary:
+      "Mengagregasi dataset berukuran besar, menghitung indikator pertumbuhan, rasio, dan distribusi antar-wilayah, serta mengotomasi penyajian tabel statistik dengan Python.",
+    evidences: [
+      "Lulusan S-1 Pendidikan Matematika Universitas Negeri Padang (UNP) dengan penguasaan statistika deskriptif, probabilitas, dan logika deduktif.",
+      "Mengolah data terbuka IPM BPS 2023–2024 (Jambi, Tebo, Bungo) dengan Python untuk membandingkan tren kenaikan dan selisih capaian antar-kabupaten.",
+      "Menulis skrip Python untuk menghasilkan tabel statistik dan paket soal terstruktur secara otomatis ke format Word dan PDF."
+    ],
+    tools: ["Python Data Pipeline", "Statistika Deskriptif", "Analisis Tren & Rasio", "Otomasi Tabel"]
+  },
+  {
+    id: "publikasi",
+    code: "TUGAS-04 · PUBLIKASI & KERAHASIAAN",
+    title: "Publikasi Statistik & Kerahasiaan Data",
+    readiness: "Sudah Praktik · Mematuhi UU No. 16/1997",
+    summary:
+      "Menyajikan ringkasan indikator dalam tabel dan dashboard interaktif serta keluaran PDF terstandar, sambil menjaga kerahasiaan data individu sesuai mandat statistik resmi.",
+    evidences: [
+      "Menyajikan studi kasus mini IPM Jambi–Tebo–Bungo dalam format ringkas terinspirasi Berita Resmi Statistik (BRS).",
+      "Mempublikasikan agregasi ribuan baris data formasi dan tabel PDF resmi dalam bentuk dashboard pencarian yang mudah dibaca.",
+      "Menerapkan prinsip kerahasiaan responden (Pasal 21 UU No. 16/1997): seluruh demo publik hanya menampilkan data contoh atau angka agregat."
+    ],
+    tools: ["Format BRS & Agregasi", "Output PDF Terstandar", "UU No. 16/1997 (Kerahasiaan)", "Satu Data Indonesia"]
   }
 ];
 
 export const PROJECTS = [
   {
+    id: "pantau-cpns",
+    code: "STAT-01",
+    name: "Pantau CPNS Mandiri",
+    stamp: "PENGOLAHAN DATA",
+    title: "Membersihkan 653.621 baris CSV mentah menjadi 110.534 formasi unik dan dashboard agregasi",
+    desc: "Pipeline pembersihan data dan ekstraksi tabel dari belasan dokumen PDF resmi ke dashboard pencarian dan visualisasi agregat.",
+    chips: ["Python", "Ekstraksi PDF", "Dashboard Web"],
+    demoUrl: null,
+    caseLink: null,
+    caseStudy: {
+      problem:
+        "Data lowongan tersebar di ratusan ribu baris CSV mentah yang berulang serta belasan lampiran PDF resmi instansi yang sulit dicari dan dibandingkan secara agregat.",
+      solution:
+        "Membangun pipeline Python untuk mengekstrak tabel PDF, menstandardisasi nama instansi/jabatan/pendidikan, menghapus duplikasi dari 653.621 baris menjadi 110.534 formasi unik, lalu menyajikannya dalam dashboard agregasi interaktif.",
+      workflow: [
+        "1. Pengumpulan & Ekstraksi: Menarik ribuan baris tabel dari dokumen PDF resmi serta file CSV mentah.",
+        "2. Pembersihan & Deduplikasi: Menormalisasi ejaan variabel dan menggabungkan 653.621 baris mentah menjadi 110.534 entitas unik.",
+        "3. Agregasi Statistik: Menghitung total kebutuhan per instansi, wilayah, dan kualifikasi pendidikan.",
+        "4. Publikasi Dashboard: Menyajikan filter cepat dan ringkasan angka agregat yang mudah diakses."
+      ],
+      impact:
+        "Memangkas waktu pencarian formasi dan perbandingan kuota lintas instansi dari hitungan jam menjadi beberapa detik dengan konsistensi angka yang terjaga."
+    }
+  },
+  {
+    id: "brs-ipm-jambi",
+    code: "STAT-02",
+    name: "BRS Mini: IPM Jambi",
+    stamp: "DATA TERBUKA BPS",
+    title: "Analisis komparasi IPM Provinsi Jambi, Tebo, dan Bungo 2023–2024 ala Berita Resmi Statistik",
+    desc: "Mengolah data terbuka BPS metode Long Form SP2020 dengan Python untuk memetakan pertumbuhan dan kesenjangan antar-wilayah.",
+    chips: ["Python", "Data Terbuka BPS", "Analisis Tren"],
+    demoUrl: null,
+    caseLink: null,
+    caseStudy: {
+      problem:
+        "Angka Indeks Pembangunan Manusia (IPM) tingkat provinsi dan kabupaten sering dibaca terpisah-pisah sehingga laju percepatan maupun selisih jarak antardaerah bertetangga tidak langsung terlihat.",
+      solution:
+        "Mengolah seri data resmi BPS (metode baru Long Form SP2020) untuk Provinsi Jambi, Kab. Tebo, dan Kab. Bungo dengan Python guna menghitung laju kenaikan tahunan dan selisih capaian relatif terhadap provinsi, lalu menuliskannya dalam ringkasan bergaya BRS.",
+      workflow: [
+        "1. Provinsi Jambi: naik dari 73,73 (2023) ke 74,36 (2024), tumbuh +0,85% (+0,63 poin; berlanjut ke 75,13 pada 2025).",
+        "2. Kab. Tebo: naik dari 69,35 (2021) → 71,14 (2022) → 71,99 (2023) → 72,67 (2024), tumbuh +0,94% (+0,68 poin) dan masih berada -1,69 poin di bawah rata-rata Provinsi Jambi.",
+        "3. Kab. Bungo: naik dari 73,57 (2023) → 74,44 (2024) → 75,15 (2025), tumbuh +1,18% pada 2024 (+0,08 poin di atas angka Provinsi).",
+        "4. Sintesis Ringkas: Meski IPM Tebo masih tertinggal dari Bungo dan rata-rata Provinsi, laju pertumbuhannya pada 2024 (+0,94%) lebih cepat daripada laju Provinsi (+0,85%)."
+      ],
+      impact:
+        "Sumber: Publikasi & rilis resmi BPS Provinsi Jambi, BPS Kab. Tebo, dan BPS Kab. Bungo. Studi kasus ini melatih penyusunan narasi data yang objektif, terukur, dan bebas spekulasi."
+    }
+  },
+  {
     id: "rapps",
-    code: "ARS-01",
+    code: "STAT-03",
     name: "RAPPS",
-    stamp: "DIPAKAI HARIAN",
-    title: "Catatan keuangan harian yang aman dengan kunci biometrik dan pengingat jatuh tempo",
-    desc: "Aplikasi Android yang saya bangun dan pakai sendiri untuk mencatat transaksi, memantau tagihan, dan mengingatkan jatuh tempo.",
+    stamp: "REKONSILIASI",
+    title: "Catatan jadwal mengajar, absensi santri, dan rekonsiliasi kas harian berproteksi biometrik",
+    desc: "Aplikasi Android harian dengan pengecekan konsistensi saldo (selisih Rp 0), pengingat jadwal, dan layar kunci sidik jari.",
     chips: ["Kotlin", "Jetpack Compose", "Firebase"],
     demoUrl: null,
     caseLink: "#studi-rapps",
@@ -98,336 +148,319 @@ export const PROJECTS = [
   },
   {
     id: "apd-rapor",
-    code: "ARS-02",
+    code: "STAT-04",
     name: "APD Rapor",
-    stamp: "DOKUMEN RESMI",
-    title: "Dari input nilai manual ke rapor PDF siap cetak",
-    desc: "Pengajar mengisi nilai lewat form yang divalidasi, lalu sistem menerbitkan rapor PDF dengan format seragam.",
+    stamp: "INSTRUMEN & PDF",
+    title: "Dari input nilai tervalidasi ke dokumen rapor PDF siap cetak",
+    desc: "Pengajar mengisi nilai lewat form beraturan validasi, lalu sistem menerbitkan dokumen rapor PDF berformat seragam.",
     chips: ["Web App", "PDF Otomatis", "Vercel"],
     demoUrl: "https://apd-rapor.vercel.app",
     caseLink: null,
     caseStudy: {
       problem:
-        "Penyusunan rapor bimbingan belajar secara manual di lembar terpisah sering memicu ketidakkonsistenan format, risiko salah ketik nilai, serta sulitnya menelusuri arsip rapor periode sebelumnya.",
+        "Penyusunan rapor bimbingan belajar secara manual di lembar terpisah sering memicu ketidakkonsistenan format, risiko salah ketik nilai, serta sulitnya menelusuri riwayat evaluasi periode sebelumnya.",
       solution:
         "Membangun aplikasi web terpusat dengan formulir input tervalidasi, manajemen data per siswa/periode, hak akses berbasis akun pengajar, dan generator PDF otomatis berformat seragam.",
       workflow: [
-        "1. Penciptaan & Input Terstruktur: Pengajar memasukkan nilai dan catatan perkembangan pada form tervalidasi.",
-        "2. Verifikasi & Standarisasi: Sistem memeriksa kelengkapan atribut sebelum dokumen dapat diterbitkan.",
+        "1. Input Terstruktur: Pengajar memasukkan nilai dan catatan perkembangan pada form tervalidasi.",
+        "2. Verifikasi & Standarisasi: Sistem memeriksa kelengkapan variabel sebelum dokumen dapat diterbitkan.",
         "3. Penerbitan PDF Resmi: Cetak otomatis ke tata letak rapor standar tanpa perlu edit manual berulang.",
-        "4. Penyimpanan & Temu Kembali: Riwayat rapor tersimpan rapi per periode dan mudah dicari saat dibutuhkan."
+        "4. Penyimpanan & Kontrol Akses: Riwayat rapor tersimpan rapi per periode dan terlindungi akun pengajar."
       ],
       impact:
         "Memangkas waktu penyusunan rapor berkala secara signifikan, menghilangkan duplikasi file berantakan, dan menjaga kerahasiaan data evaluasi siswa (seluruh tampilan publik memakai data simulasi)."
-    }
-  },
-  {
-    id: "marimain",
-    code: "ARS-03",
-    name: "MariMain",
-    stamp: "EDUKASI",
-    title: "Belajar lewat kuis, duel, dan ujian CBT dalam satu platform",
-    desc: "Bank soal disusun per topik dan dipakai untuk kuis kelas, duel antarsiswa, dan latihan ujian mandiri.",
-    chips: ["Web App", "Android", "Firebase"],
-    demoUrl: "https://mari-main.web.app",
-    caseLink: null,
-    caseStudy: {
-      problem:
-        "Latihan soal konvensional sulit dipantau progresnya secara cepat dan bank soal sering tersebar di banyak file dokumen tanpa pengelompokan yang rapi.",
-      solution:
-        "Menyatukan bank soal per topik dalam satu platform dengan mode kuis kelas, duel edukasi, dan ujian CBT mandiri, lengkap dengan rekap hasil instan.",
-      workflow: [
-        "1. Pengkodean paket soal per mata pelajaran dan subtopik.",
-        "2. Penyajian sesi evaluasi terjadwal dengan perhitungan waktu otomatis.",
-        "3. Pencatatan riwayat hasil evaluasi untuk pemantauan pemahaman."
-      ],
-      impact:
-        "Memudahkan pengelolaan ratusan butir soal dan meningkatkan keterlibatan peserta didik saat sesi evaluasi."
-    }
-  },
-  {
-    id: "generator-soal",
-    code: "ARS-04",
-    name: "Generator Soal",
-    stamp: "OTOMASI",
-    title: "Penyusunan soal matematika dan tabel statistik otomatis ke Word dan PDF",
-    desc: "Skrip Python yang merakit paket soal, pembahasan, dan tabel statistik dari data terstruktur, tanpa format manual berulang.",
-    chips: ["Python", "Word", "PDF"],
-    demoUrl: null,
-    caseLink: null,
-    caseStudy: {
-      problem:
-        "Menyusun puluhan paket soal dan tabel statistik dengan salin-tempel memakan waktu dan sering merusak penomoran.",
-      solution:
-        "Skrip Python membaca bank soal dan data terstruktur, lalu merakit dokumen Word dan PDF siap pakai dengan penomoran yang konsisten.",
-      workflow: [
-        "1. Membaca bank soal dan data statistik terstruktur.",
-        "2. Memeriksa kelengkapan tiap butir soal.",
-        "3. Menyusun tabel statistik secara otomatis.",
-        "4. Mengekspor ke Word dan PDF dengan format seragam."
-      ],
-      impact: "Produksi paket soal lebih cepat dan kesalahan penomoran berkurang."
     }
   }
 ];
 
 export const OTHER_PROJECTS = [
-  { code: "ARS-05", name: "Ruang Hitung", desc: "Pencatat jadwal les, presensi, dan log harian mengajar dalam satu tempat." },
-  { code: "ARS-06", name: "Platform Latihan CPNS/CASN", desc: "Latihan soal TWK, TIU, dan TKP berbatas waktu dengan rekap skor per subtes." },
-  { code: "ARS-07", name: "MariMain Couple", desc: "Proyek sampingan dari MariMain berupa permainan kuis untuk dimainkan berdua." }
+  {
+    code: "STAT-05",
+    name: "MariMain",
+    demoUrl: "https://mari-main.web.app",
+    desc: "Platform kuis kelas, duel edukasi, dan ujian CBT dengan bank soal terklasifikasi per topik."
+  },
+  {
+    code: "STAT-06",
+    name: "Generator Soal & Tabel Statistik",
+    desc: "Skrip Python yang merakit paket soal matematika dan tabel statistik otomatis ke Word dan PDF."
+  },
+  {
+    code: "STAT-07",
+    name: "Ruang Hitung",
+    desc: "Pencatat jadwal les, presensi, dan log harian mengajar dalam satu sistem terstruktur."
+  }
 ];
 
-export const LAB_BUCKETS = [
-  { code: "KP", name: "Kepegawaian", desc: "Mutasi, SK pegawai, cuti, presensi, pembinaan SDM" },
-  { code: "KU", name: "Keuangan", desc: "Anggaran, SPJ, bukti bayar, pertanggungjawaban belanja" },
-  { code: "DAS", name: "Teknis DAS & RHL", desc: "Rehabilitasi hutan/lahan, peta DAS, bibit, konservasi" },
-  { code: "PR", name: "Perencanaan & TU", desc: "Laporan kinerja, persuratan, SRIKANDI, kerumahtanggaan" },
-  { code: "HK", name: "Hukum & Kerja Sama", desc: "Peraturan, SK penetapan normatif, MoU/PKS kelompok tani" }
+export const LAB_DECISIONS = [
+  {
+    code: "VALID",
+    name: "Lolos Validasi",
+    desc: "Isian logis, konsisten antar-variabel, dan wajar tanpa anomali"
+  },
+  {
+    code: "KONFIRMASI",
+    name: "Perlu Konfirmasi Lapangan",
+    desc: "Anomali atau nilai ekstrem yang mungkin benar (Soft Edit)"
+  },
+  {
+    code: "INKONSISTEN",
+    name: "Gagal Aturan Konsistensi",
+    desc: "Bertentangan secara logis antar-variabel isian (Hard Edit)"
+  }
 ];
 
-export const LAB_DOCUMENTS = [
+export const LAB_CASES = [
   {
-    id: "doc-1",
-    origin: "Seksi Program & Evaluasi · UPT Kehutanan",
-    security: "Biasa",
-    title: "Berita Acara Penanaman Bibit Rehabilitasi Hutan dan Lahan (RHL) Sub-DAS Batanghari",
-    correctBucket: "DAS",
-    sampleCode: "DAS.02.01",
-    retentionNote: "Ilustrasi JRA: Aktif 2 tahun setelah kegiatan diaudit/selesai, Inaktif 3 tahun (tinjau nilai guna teknis/statis)."
+    id: "case-1",
+    instrument: "Kuesioner Rumah Tangga · Blok Keterangan Demografi",
+    ruleHint: "Cek konsistensi usia vs status perkawinan",
+    summary: "Anggota Rumah Tangga #3 tercatat berusia 12 tahun, jenis kelamin Perempuan, dengan status perkawinan: Kawin.",
+    correctDecision: "INKONSISTEN",
+    ruleCode: "HARD-EDIT · DEM-01",
+    explanation:
+      "Aturan batas usia minimum dan konsistensi demografi memicu penolakan/pengecekan keras: usia 12 tahun berstatus kawin menyimpang dari kewajaran aturan pencatatan dan wajib dikoreksi atau diverifikasi ketat oleh pengawas."
   },
   {
-    id: "doc-2",
-    origin: "Subbagian Tata Usaha",
-    security: "Terbatas",
-    title: "Berkas Usulan Kenaikan Pangkat & Salinan SK Pegawai Fungsional Balai",
-    correctBucket: "KP",
-    sampleCode: "KP.03.02",
-    retentionNote: "Ilustrasi JRA: Masuk berkas perseorangan pegawai (aktif selama pegawai bertugas, retensi panjang sesuai JRA Kepegawaian ANRI/BKN)."
+    id: "case-2",
+    instrument: "Survei Sosial Ekonomi · Blok Pengeluaran vs Pendapatan",
+    ruleHint: "Cek rasio pengeluaran bulanan terhadap pendapatan",
+    summary: "Pengeluaran konsumsi makanan sebulan tercatat Rp 45.000.000, sedangkan total pendapatan rumah tangga Rp 3.200.000 tanpa ada catatan tabungan/bantuan/kiriman.",
+    correctDecision: "KONFIRMASI",
+    ruleCode: "SOFT-EDIT · EKO-04",
+    explanation:
+      "Termasuk anomali nilai ekstrem (kemungkinan salah ketik angka nol atau ada sumber penerimaan/transfer yang terlewat dicatat). Statusnya Perlu Konfirmasi Lapangan ke pencacah."
   },
   {
-    id: "doc-3",
-    origin: "Bendahara Pengeluaran · Subbagian TU",
-    security: "Terbatas",
-    title: "SPJ Perjalanan Dinas Monitoring Lapangan Beserta Kwitansi & Bukti Transportasi",
-    correctBucket: "KU",
-    sampleCode: "KU.04.01",
-    retentionNote: "Ilustrasi JRA: Aktif 2 tahun setelah UU Pertanggungjawaban APBN disahkan, Inaktif 8 tahun (arsip keuangan negara)."
+    id: "case-3",
+    instrument: "Pendataan Pertanian · Subsektor Perkebunan Rakyat",
+    ruleHint: "Cek hubungan komoditas, usia, dan skala pengeluaran",
+    summary: "Kepala rumah tangga usia 38 tahun, pekerjaan utama petani karet/sawit dengan luas lahan 2 ha dan pengeluaran rumah tangga Rp 4.100.000 per bulan.",
+    correctDecision: "VALID",
+    ruleCode: "PASS · AGR-02",
+    explanation:
+      "Seluruh variabel (usia kerja produktif, komoditas umum wilayah pedesaan Jambi, dan rasio pengeluaran) selaras dan berada dalam rentang kewajaran."
   },
   {
-    id: "doc-4",
-    origin: "Bidang Teknis & Pemberdayaan Masyarakat",
-    security: "Biasa",
-    title: "Naskah Perjanjian Kerja Sama (PKS) Pendampingan Kelompok Tani Hutan (KTH)",
-    correctBucket: "HK",
-    sampleCode: "HK.05.01",
-    retentionNote: "Ilustrasi JRA: Aktif selama perjanjian berlaku + 1 tahun, Inaktif 4 tahun; diperiksa potensi nilai guna hukumnya."
+    id: "case-4",
+    instrument: "Blok Pendidikan vs Lapangan Pekerjaan",
+    ruleHint: "Cek kesesuaian ijazah tertinggi dengan profesi khusus",
+    summary: "Responden usia 31 tahun tercatat memiliki ijazah tertinggi Tamat SD/Sederajat, namun isian pekerjaan utamanya adalah Dokter Spesialis Bedah di rumah sakit.",
+    correctDecision: "INKONSISTEN",
+    ruleCode: "HARD-EDIT · EDU-03",
+    explanation:
+      "Bertentangan secara logis (Hard Edit): profesi dokter spesialis mensyaratkan pendidikan tinggi profesi/spesialis, tidak mungkin berijazah tertinggi Tamat SD. Kemungkinan salah pilih kode isian."
   },
   {
-    id: "doc-5",
-    origin: "Unit Kearsipan · Subbagian TU",
-    security: "Biasa",
-    title: "Nota Dinas Penerapan Pemberkasan Naskah Elektronik pada Aplikasi SRIKANDI",
-    correctBucket: "PR",
-    sampleCode: "PR.06.03",
-    retentionNote: "Ilustrasi JRA: Arsip ketatausahaan/kearsipan internal; aktif 1 tahun berjalan, inaktif 2 tahun."
+    id: "case-5",
+    instrument: "Kuesioner Perumahan · Blok Kondisi Fisik Bangunan",
+    ruleHint: "Cek jumlah penghuni, luas lantai, dan sumber air",
+    summary: "Rumah tangga berjumlah 4 jiwa menempati rumah milik sendiri seluas 64 m² dengan sumber air minum utama ledeng/PDAM.",
+    correctDecision: "VALID",
+    ruleCode: "PASS · PER-01",
+    explanation:
+      "Luas lantai per kapita (16 m²/jiwa) memenuhi standar kelayakan (> 7,2 m²/jiwa) dan tidak ada kontradiksi antar-pertanyaan."
   },
   {
-    id: "doc-6",
-    origin: "Tim Pemetaan & Hidrologi",
-    security: "Biasa",
-    title: "Peta Tematik Lahan Kritis dan Rencana Teknik Rehabilitasi Hutan Tahunan",
-    correctBucket: "DAS",
-    sampleCode: "DAS.01.02",
-    retentionNote: "Ilustrasi JRA: Arsip kartografis/teknis pokok sering memiliki nilai guna sekunder tinggi (kandidat dinilai untuk arsip statis)."
+    id: "case-6",
+    instrument: "Kuesioner Individu · Blok Usia & Pendidikan",
+    ruleHint: "Cek usia responden vs jenjang ijazah",
+    summary: "Anggota rumah tangga tercatat berusia 5 tahun pada tanggal pencacahan, namun kolom pendidikan tertinggi yang ditamatkan terisi Tamat SMA/MA.",
+    correctDecision: "INKONSISTEN",
+    ruleCode: "HARD-EDIT · DEM-05",
+    explanation:
+      "Secara logis mustahil (Hard Edit): usia 5 tahun belum dapat menamatkan jenjang SMA. Terjadi kesalahan entry usia atau kesalahan pengisian kolom pendidikan."
   },
   {
-    id: "doc-7",
-    origin: "Subbagian Tata Usaha",
-    security: "Biasa",
-    title: "Laporan Capaian Kinerja Triwulan III Balai & Evaluasi Serapan Program",
-    correctBucket: "PR",
-    sampleCode: "PR.04.02",
-    retentionNote: "Ilustrasi JRA: Aktif 2 tahun, Inaktif 3 tahun; Laporan Tahunan induk umumnya memiliki bobot retensi lebih tinggi dari laporan triwulan."
+    id: "case-7",
+    instrument: "Rekapitulasi Blok Daftar Anggota Rumah Tangga (ART)",
+    ruleHint: "Cek jumlah total ART vs jumlah baris rincian",
+    summary: "Pada halaman depan jumlah ART tercatat 3 orang, namun pada tabel rincian anggota rumah tangga terdapat 5 orang yang terisi lengkap dengan hubungan keluarga.",
+    correctDecision: "INKONSISTEN",
+    ruleCode: "HARD-EDIT · STR-02",
+    explanation:
+      "Total kontrol (control total) harus selalu sama persis dengan jumlah baris rincian ART. Ketidaksesuaian ini wajib diperbaiki sebelum data masuk tahap pengolahan."
   },
   {
-    id: "doc-8",
-    origin: "Administrasi Kepegawaian · Subbagian TU",
-    security: "Biasa",
-    title: "Rekapitulasi Daftar Hadir Bulanan & Surat Izin Cuti Tahunan ASN",
-    correctBucket: "KP",
-    sampleCode: "KP.06.01",
-    retentionNote: "Ilustrasi JRA: Aktif 1 tahun setelah tahun anggaran berakhir, Inaktif 2 tahun, nasib akhir umumnya Musnah setelah prosedur penilaian."
+    id: "case-8",
+    instrument: "Pendataan Pertanian · Produksi Tanaman Tahunan",
+    ruleHint: "Cek alasan teknis produksi 0 kg",
+    summary: "Petani karet melaporkan luas kebun 1,5 ha namun hasil panen selama triwulan terakhir tercatat 0 kg, dengan keterangan catatan lapangan: tanaman baru peremajaan (replanting) usia 1 tahun.",
+    correctDecision: "KONFIRMASI",
+    ruleCode: "SOFT-EDIT · AGR-07",
+    explanation:
+      "Secara teknis nilai 0 kg pada kebun karet bisa wajar bila tanaman belum menghasilkan (TBM/replanting), namun tetap memicu Soft Edit agar pengawas/pengolah memverifikasi kesesuaian kode status tanaman (TBM vs TM)."
   }
 ];
 
 export const LAB_QUIZ = [
   {
-    q: "Undang-undang yang menjadi payung hukum utama penyelenggaraan kearsipan nasional di Indonesia adalah...",
+    q: "Undang-undang yang menjadi landasan hukum utama penyelenggaraan statistik nasional di Indonesia adalah...",
     options: [
-      "UU Nomor 43 Tahun 2009 tentang Kearsipan",
+      "UU Nomor 16 Tahun 1997 tentang Statistik",
       "UU Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik",
-      "UU Nomor 7 Tahun 1971 tentang Ketentuan-Ketentuan Pokok Kearsipan",
-      "UU Nomor 20 Tahun 2023 tentang Aparatur Sipil Negara"
+      "UU Nomor 39 Tahun 2019 tentang Satu Data Indonesia",
+      "UU Nomor 43 Tahun 2009 tentang Kearsipan"
     ],
     answer: 0,
     explanation:
-      "UU No. 43 Tahun 2009 menggantikan UU No. 7 Tahun 1971 sebagai dasar hukum kearsipan modern di Indonesia, dijabarkan lebih lanjut melalui PP No. 28 Tahun 2012."
+      "UU No. 16 Tahun 1997 mengatur jenis statistik (dasar, sektoral, khusus), koordinasi kegiatan statistik, serta hak dan kewajiban penyelenggara dan responden."
   },
   {
-    q: "Apa pembeda utama antara Arsip Aktif dan Arsip Inaktif di dalam kelompok Arsip Dinamis?",
+    q: "Berdasarkan UU No. 16 Tahun 1997, statistik yang pemanfaatannya ditujukan untuk keperluan yang bersifat luas, baik bagi pemerintah maupun masyarakat, dan diselenggarakan oleh BPS disebut...",
+    options: ["Statistik Sektoral", "Statistik Dasar", "Statistik Khusus", "Statistik Administratif"],
+    answer: 1,
+    explanation:
+      "Pasal 1 & 11 UU No. 16/1997 membedakan: Statistik Dasar (oleh BPS untuk keperluan luas), Statistik Sektoral (oleh instansi pemerintah sesuai lingkup tugasnya), dan Statistik Khusus (oleh masyarakat/swasta/perorangan)."
+  },
+  {
+    q: "Regulasi pemerintah yang mengatur tata kelola data untuk menghasilkan data yang akurat, mutakhir, terpadu, dan dapat dipertanggungjawabkan adalah...",
     options: [
-      "Arsip aktif berbentuk kertas, sedangkan arsip inaktif berbentuk file PDF",
-      "Arsip aktif frekuensi penggunaannya masih tinggi di unit pengolah, sedangkan arsip inaktif frekuensi penggunaannya telah menurun",
-      "Arsip aktif disimpan di ANRI, sedangkan arsip inaktif disimpan di gudang pihak ketiga",
-      "Arsip aktif boleh dimusnahkan kapan saja tanpa jadwal retensi"
+      "Perpres Nomor 39 Tahun 2019 tentang Satu Data Indonesia",
+      "PP Nomor 28 Tahun 2012 tentang Pelaksanaan Kearsipan",
+      "Perpres Nomor 95 Tahun 2018 tentang SPBE saja",
+      "Permendagri Nomor 77 Tahun 2020"
     ],
-    answer: 1,
+    answer: 0,
     explanation:
-      "Sesuai UU 43/2009, arsip dinamis terbagi menjadi arsip vital, arsip aktif (frekuensi penggunaan tinggi/terus-menerus di unit pengolah), dan arsip inaktif (frekuensi penggunaan telah menurun dan dipindahkan ke unit kearsipan)."
+      "Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia (SDI) menetapkan empat prinsip utama: Standar Data, Metadata, Interoperabilitas Data, dan Kode Referensi/Data Induk, dengan BPS sebagai Pembina Data Statistik."
   },
   {
-    q: "Dalam ekosistem pemerintahan digital (SPBE), aplikasi umum bidang kearsipan dinamis yang digunakan kementerian/lembaga dan pemda secara terintegrasi adalah...",
-    options: ["SIKD Klasik", "SRIKANDI", "SIMPEG Nasional", "SAKTI Kemenkeu"],
-    answer: 1,
+    q: "Dalam kerangka GSBPM (Generic Statistical Business Process Model), seluruh proses bisnis produksi statistik resmi dikelompokkan ke dalam berapa fase utama?",
+    options: ["4 fase utama", "6 fase utama", "8 fase utama", "12 fase utama"],
+    answer: 2,
     explanation:
-      "SRIKANDI (Sistem Informasi Kearsipan Dinamis Terintegrasi) merupakan aplikasi umum SPBE untuk penciptaan naskah dinas elektronik, verifikasi, TTE BSrE, pemberkasan, hingga penyusutan arsip."
+      "GSBPM terdiri dari 8 fase: Specify Needs (1), Design (2), Build (3), Collect (4), Process (5), Analyse (6), Disseminate (7), dan Evaluate (8)."
   },
   {
-    q: "Instrumen kearsipan yang memuat jangka waktu penyimpanan minimal suatu jenis arsip (aktif & inaktif) beserta keterangan nasib akhirnya (musnah/permanen) disebut...",
+    q: "Kegiatan pemeriksaan konsistensi isian kuesioner (editing), pemberian kode baku (coding), dan pembersihan anomali data berada pada fase GSBPM nomor...",
     options: [
-      "Daftar Ikhtisar Arsip",
-      "Klasifikasi Keamanan dan Akses Arsip",
-      "Jadwal Retensi Arsip (JRA)",
-      "Tata Naskah Dinas (TND)"
+      "Fase 2 — Design",
+      "Fase 4 — Collect",
+      "Fase 5 — Process",
+      "Fase 7 — Disseminate"
     ],
     answer: 2,
     explanation:
-      "Empat instrumen pokok pengelolaan arsip dinamis adalah Tata Naskah Dinas, Klasifikasi Arsip, Jadwal Retensi Arsip (JRA), serta Sistem Klasifikasi Keamanan dan Akses Arsip Dinamis (SKKAAD)."
+      "Fase 5 (Process) mencakup integrasi data, klasifikasi dan pengkodean, review & validasi (editing), imputasi, serta penghitungan agregat sebelum masuk ke Fase 6 (Analyse)."
   },
   {
-    q: "Tiga kegiatan utama yang termasuk dalam prosedur Penyusutan Arsip oleh pencipta arsip adalah...",
+    q: "Berdasarkan Pasal 21 UU No. 16 Tahun 1997, bagaimana kewajiban penyelenggara statistik terhadap data individual responden?",
     options: [
-      "Pencetakan surat, penomoran surat, dan pengiriman kurir",
-      "Pemindahan arsip inaktif, pemusnahan arsip yang habis retensinya & tak bernilai guna, serta penyerahan arsip statis ke lembaga kearsipan",
-      "Penghapusan file komputer secara langsung setiap akhir bulan oleh masing-masing staf",
-      "Peminjaman berkas, penggandaan berkas, dan penjilidan ulang"
+      "Boleh dipublikasikan lengkap beserta nama responden asalkan untuk skripsi",
+      "Wajib dijamin kerahasiaannya sehingga data individu tidak boleh diungkap ke pihak luar",
+      "Hanya dirahasiakan selama 1 tahun setelah sensus selesai",
+      "Boleh dibagikan bebas jika responden tinggal di daerah terpencil"
     ],
     answer: 1,
     explanation:
-      "Pasal 49 UU 43/2009 menegaskan bahwa penyusutan arsip meliputi: (1) pemindahan arsip inaktif dari unit pengolah ke unit kearsipan, (2) pemusnahan arsip sesuai ketentuan, dan (3) penyerahan arsip statis oleh pencipta arsip kepada lembaga kearsipan."
+      "Penyelenggara kegiatan statistik wajib menjamin kerahasiaan keterangan yang diperoleh dari responden (data mikro/individu) dan hanya mempublikasikan data dalam bentuk agregat atau ringkasan statistik."
   },
   {
-    q: "Pada lingkungan Balai / UPT Kementerian, pemindahan arsip inaktif umumnya dilakukan dari...",
+    q: "Dalam tata kelola Satu Data Indonesia (Perpres 39/2019), peran utama Badan Pusat Statistik (BPS) di tingkat nasional maupun daerah adalah sebagai...",
     options: [
-      "Subbagian Tata Usaha ke Seksi Teknis",
-      "Seksi/Bidang Teknis (Unit Pengolah) ke Unit Kearsipan pada Subbagian Tata Usaha",
-      "ANRI langsung ke Kelompok Tani Hutan",
-      "Unit Pengolah langsung ke tempat pembakaran sampah tanpa berita acara"
+      "Walidata Keuangan Negara",
+      "Pembina Data Statistik",
+      "Koordinator Pengadaan Barang",
+      "Inspektorat Pengawas Proyek"
     ],
     answer: 1,
     explanation:
-      "Seksi atau bidang operasional bertindak sebagai Unit Pengolah (mengelola arsip aktif), sedangkan fungsi Unit Kearsipan pada tingkat UPT umumnya dijalankan oleh Subbagian Tata Usaha (mengelola arsip inaktif UPT)."
+      "BPS bertugas sebagai Pembina Data Statistik yang menetapkan standar data dan metadata statistik, membina penyelenggaraan statistik sektoral di K/L/Pemda, dan memberikan rekomendasi kegiatan statistik."
   },
   {
-    q: "Arsip yang keberadaannya merupakan persyaratan dasar bagi kelangsungan operasional pencipta arsip, tidak dapat diperbarui, dan tidak tergantikan apabila rusak atau hilang disebut...",
-    options: ["Arsip Vital", "Arsip Tembusan", "Arsip Duplikasi Harian", "Arsip Ephemera"],
-    answer: 0,
-    explanation:
-      "Arsip Vital (misalnya sertifikat aset tanah kantor, peta batas kawasan asli penetapan, atau dokumen hak hukum utama) wajib dilindungi melalui program pelindungan dan penyelamatan arsip vital."
-  },
-  {
-    q: "Agar naskah dinas elektronik yang diterbitkan melalui SRIKANDI memiliki kekuatan hukum dan autentisitas yang sah, penandatanganannya menggunakan...",
+    q: "Perbedaan utama antara Hard Edit dan Soft Edit dalam validasi data hasil pencacahan adalah...",
     options: [
-      "Gambar tanda tangan hasil scan kamera HP yang ditempel di Word",
-      "Tanda Tangan Elektronik (TTE) tersertifikasi dari BSrE BSSN",
-      "Ketikan nama terang saja tanpa verifikasi sistem",
-      "Stempel basah di atas layar monitor"
+      "Hard Edit memeriksa tulisan tangan, Soft Edit memeriksa warna tinta",
+      "Hard Edit menolak kesalahan logis yang pasti salah dan wajib diperbaiki, sedangkan Soft Edit menandai anomali/nilai ekstrem yang perlu dikonfirmasi",
+      "Hard Edit dilakukan setelah publikasi BRS, Soft Edit sebelum kuesioner dicetak",
+      "Keduanya sama-sama langsung menghapus baris data responden tanpa pemeriksaan"
     ],
     answer: 1,
     explanation:
-      "SRIKANDI terintegrasi dengan Balai Sertifikasi Elektronik (BSrE) BSSN untuk menjamin autentisitas, keutuhan (integritas), dan nir-sangkal (non-repudiation) naskah dinas elektronik."
+      "Hard Edit menangkap kontradiksi mutlak (misal usia 5 tahun tamat SMA), sedangkan Soft Edit memberi peringatan pada nilai tidak biasa yang secara teori masih mungkin terjadi di lapangan setelah dikonfirmasi."
   }
 ];
 
 export const TIMELINE = [
   {
     period: "2026 — Sekarang",
-    title: "Belajar Kearsipan & Dokumen Digital",
-    org: "Belajar mandiri",
+    title: "Pengolahan Data Skala Besar & Pendalaman Statistik Resmi (GSBPM)",
+    org: "Proyek Mandiri · Persiapan Praktik Pengolahan Statistik",
     detail:
-      "Mempelajari UU No. 43/2009, PP No. 28/2012, instrumen arsip dinamis (tata naskah, klasifikasi, JRA, klasifikasi akses), dan alur kerja SRIKANDI. Lab Arsip di situs ini adalah latihannya."
+      "Membangun pipeline pembersihan 653.621 baris CSV & ekstraksi PDF, menyusun studi kasus mini IPM BPS Jambi–Tebo–Bungo ala BRS, serta mempelajari UU No. 16/1997, Perpres No. 39/2019 (Satu Data Indonesia), dan 8 fase GSBPM."
   },
   {
     period: "Pengembangan Sistem Digital",
-    title: "Merancang & Merawat Aplikasi Pengelolaan Dokumen dan Pencatatan",
-    org: "APD Rapor · MariMain · RAPPS · Ruang Hitung",
+    title: "Merancang & Merawat Aplikasi Pengelolaan Data dan Instrumen Validasi",
+    org: "RAPPS · APD Rapor · MariMain · Ruang Hitung",
     detail:
-      "Membangun berbagai perkakas web dan Android menggunakan pendekatan AI-assisted engineering yang terukur: mulai dari perancangan skema data, validasi aturan bisnis, pengujian langsung di lapangan, hingga perawatan jangka panjang."
+      "Membangun aplikasi web dan Android menggunakan AI-assisted development yang terstruktur: merancang aturan validasi input, fitur rekonsiliasi saldo, ekspor PDF terstandar, dan menjaga keandalan sistem."
   },
   {
     period: "Pengalaman Pendidik & Administrasi Akademik",
     title: "Pengajar Matematika SMP & Pembimbing Belajar (SD–SMA)",
     org: "Ponpes Al Kautsar Al Islamy Tebo & Bimbel APD Private",
     detail:
-      "Mengajar secara terjadwal sekaligus mengelola administrasi pembelajaran: penyusunan perangkat ajar, rekapitulasi daftar hadir, bank soal evaluasi, pengolahan nilai, hingga pelaporan rapor secara tertib."
+      "Mengajar secara terjadwal sekaligus mengelola administrasi evaluasi belajar: menyusun instrumen asesmen, merekap daftar hadir, menganalisis capaian nilai 80+ siswa, dan menerbitkan rapor berkala."
   },
   {
     period: "Pendidikan Tinggi",
     title: "Sarjana Pendidikan (S-1) — Pendidikan Matematika",
     org: "Universitas Negeri Padang (UNP) · 2021–2025",
     detail:
-      "Membentuk fondasi berpikir deduktif, logika himpunan & klasifikasi, statistika deskriptif, ketelitian pengolahan angka, serta kemampuan mengomunikasikan konsep secara sistematis."
+      "Membentuk fondasi kuat di statistika deskriptif, probabilitas, analisis data kuantitatif, logika himpunan, serta keterampilan menjelaskan konsep numerik secara runtut dan mudah dipahami."
   }
 ];
 
 export const LEARNING_BOARD = {
   done: [
     {
-      title: "UU No. 43 Tahun 2009 & PP No. 28 Tahun 2012",
-      desc: "Memetakan perbedaan arsip dinamis (vital, aktif, inaktif) dan arsip statis, serta peran Unit Pengolah vs Unit Kearsipan."
+      title: "UU No. 16 Tahun 1997 tentang Statistik",
+      desc: "Memahami pembagian Statistik Dasar, Sektoral, dan Khusus serta kewajiban menjaga kerahasiaan data individu responden (Pasal 21)."
     },
     {
-      title: "Empat Instrumen Pokok Arsip Dinamis",
-      desc: "Memahami keterkaitan Tata Naskah Dinas, Klasifikasi Arsip, Jadwal Retensi Arsip (JRA), dan Klasifikasi Keamanan/Akses."
+      title: "Pembersihan & Agregasi Data Nyata (Python)",
+      desc: "Mempraktikkan deduplikasi 653.621 baris CSV mentah, ekstraksi tabel PDF, dan analisis deret waktu IPM BPS Jambi–Tebo–Bungo."
     },
     {
-      title: "Prinsip Kerahasiaan & Pelindungan Data",
-      desc: "Menerapkan sanitasi data simulasi dan kontrol akses pada seluruh proyek portofolio."
+      title: "Aturan Validasi Input (Hard Edit & Soft Edit)",
+      desc: "Menerapkan pengecekan konsistensi isian pada form web dan merancang simulasi validasi kuesioner pencacahan di Lab Statistik."
     }
   ],
   inProgress: [
     {
-      title: "Alur Kerja Aplikasi SRIKANDI v3",
-      desc: "Mempelajari pembuatan konsep naskah, verifikasi berjenjang, TTE BSrE, registrasi surat masuk, pemberkasan aktif, dan pemindahan arsip."
+      title: "8 Fase GSBPM & Standar Metadata Statistik",
+      desc: "Memetakan alur kerja baku dari Specify Needs, Design, Collect, Process, Analyse, hingga Disseminate (publikasi BRS)."
     },
     {
-      title: "Pola Klasifikasi & Arsip Teknis Kehutanan",
-      desc: "Mengenal ragam dokumen ketatausahaan balai (KP, KU, PR, HK) serta dokumen teknis pengelolaan DAS, RHL, dan konservasi."
+      title: "Perpres No. 39/2019 (Satu Data Indonesia)",
+      desc: "Mendalami empat prinsip SDI (Standar Data, Metadata, Interoperabilitas, Kode Referensi) dan peran BPS sebagai Pembina Data Statistik."
     }
   ],
   planned: [
     {
-      title: "MOOC / Pelatihan Dasar Kearsipan Terbuka",
-      desc: "Mengikuti kelas daring pengantar kearsipan dan manajemen dokumen elektronik sebagai penguatan kompetensi formal."
+      title: "Otomasi Publikasi Ringkas (BRS Mini Interaktif)",
+      desc: "Menambah visualisasi indikator sosial-ekonomi Kabupaten Tebo & Provinsi Jambi langsung dari data terbuka BPS."
     },
     {
-      title: "Prototipe Mini E-Arsip Inaktif UPT",
-      desc: "Membangun aplikasi daftar arsip inaktif dengan fitur pencarian nomor boks, filter JRA otomatis, dan cetak Berita Acara Pemindahan."
+      title: "Eksplorasi Survei & Metodologi Sampling Terapan",
+      desc: "Memperdalam teknik penarikan sampel, penghitungan sampling error, dan pengendalian kualitas lapangan pencacahan."
     }
   ]
 };
 
 export const STUDY_NOTES = [
   {
-    q: "Mengapa Arsiparis di UPT/Balai harus memahami tugas pokok unit teknisnya?",
-    a: "Karena arsip tercipta dari pelaksanaan fungsi nyata organisasi. Di UPT Kehutanan seperti BPDAS atau Balai Taman Nasional, arsip tidak hanya berupa surat undangan dan SPJ keuangan, tetapi juga Berita Acara RHL, peta tematik DAS, dan PKS Kelompok Tani Hutan yang memiliki masa retensi serta nilai guna berbeda."
+    q: "Apa hubungan latar belakang Pendidikan Matematika dengan tugas Statistisi?",
+    a: "Pendidikan Matematika melatih ketelitian membaca angka, logika konsistensi himpunan (untuk menyusun aturan editing/validasi data), statistika deskriptif, dan kemampuan menerjemahkan tabel atau rasio rumit menjadi narasi yang mudah dipahami publik."
   },
   {
-    q: "Apa hubungan logika Matematika dengan Klasifikasi Arsip?",
-    a: "Dalam matematika, himpunan yang baik bersifat saling lepas (mutually exclusive) dan mencakup seluruh anggota (collectively exhaustive). Prinsip yang sama dipakai saat menata skema klasifikasi berkas agar satu surat memiliki tempat pemberkasan yang pasti dan tidak membingungkan saat dicari kembali."
+    q: "Mengapa tahap Editing & Cleaning sebelum analisis sangat krusial?",
+    a: "Data lapangan dari pencacahan atau penggabungan banyak file mentah sering mengandung duplikasi, salah ketik satuan, atau inkonsistensi antar-variabel (misal usia anak tercatat berstatus kawin). Tanpa Hard Edit dan Soft Edit yang disiplin, hasil agregasi statistik akan bias."
   },
   {
-    q: "Mengapa pemusnahan arsip tidak boleh dilakukan sembarangan meski gudang penuh?",
-    a: "Pemusnahan arsip negara wajib mengacu pada Jadwal Retensi Arsip (JRA), melalui pembentukan panitia penilai, pembuatan Daftar Arsip Usul Musnah, persetujuan tertulis sesuai kewenangan/ANRI, dan dituangkan dalam Berita Acara Pemusnahan. Tanpa prosedur ini, ada risiko hukum dan hilangnya bukti akuntabilitas."
+    q: "Mengapa kerahasiaan data individu (Pasal 21 UU 16/1997) harus dijaga ketat?",
+    a: "Kepercayaan responden adalah syarat utama agar masyarakat dan pelaku usaha bersedia memberikan jawaban jujur saat sensus atau survei. Karena itu, publikasi statistik resmi selalu disajikan dalam bentuk angka agregat tanpa membuka identitas individu."
   }
 ];

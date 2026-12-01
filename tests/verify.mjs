@@ -9,8 +9,8 @@ import {
   COMPETENCIES,
   PROJECTS,
   OTHER_PROJECTS,
-  LAB_BUCKETS,
-  LAB_DOCUMENTS,
+  LAB_DECISIONS,
+  LAB_CASES,
   LAB_QUIZ,
   TIMELINE,
   LEARNING_BOARD,
@@ -23,6 +23,7 @@ const rootDir = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
 const appJs = fs.readFileSync(path.join(rootDir, "js/app.js"), "utf8");
 const dataJs = fs.readFileSync(path.join(rootDir, "js/data.js"), "utf8");
+const readme = fs.readFileSync(path.join(rootDir, "README.md"), "utf8");
 
 // 1. Verify required DOM IDs exist in index.html
 const requiredIds = [
@@ -40,6 +41,7 @@ const requiredIds = [
   "projects-grid",
   "other-projects",
   "studi-rapps",
+  "lab-statistik",
   "tab-btn-sort",
   "tab-btn-quiz",
   "lab-view-sort",
@@ -68,11 +70,11 @@ for (const id of requiredIds) {
   assert.ok(html.includes(`id="${id}"`), `Missing DOM id="${id}" in index.html`);
 }
 
-// 2. Verify 4 flagship projects, 3 other projects, counters, nav, and privacy terms
+// 2. Verify 4 flagship projects, 3 other projects, counters, nav, and privacy/focus rules
 assert.equal(PROJECTS.length, 4, "Should have 4 flagship projects");
 assert.deepEqual(
   PROJECTS.map((p) => p.id),
-  ["rapps", "apd-rapor", "marimain", "generator-soal"],
+  ["pantau-cpns", "brs-ipm-jambi", "rapps", "apd-rapor"],
   "Projects must follow exact order"
 );
 for (const p of PROJECTS) {
@@ -80,26 +82,23 @@ for (const p of PROJECTS) {
   assert.ok(p.title && p.desc, `Project ${p.id} missing title or desc`);
   assert.ok(p.caseLink || p.caseStudy || p.demoUrl, `Project ${p.id} needs action`);
 }
+assert.equal(OTHER_PROJECTS.length, 3, "Should have 3 other projects");
 assert.equal(
-  PROJECTS.find((p) => p.id === "marimain").demoUrl,
+  OTHER_PROJECTS.find((o) => o.name === "MariMain").demoUrl,
   "https://mari-main.web.app",
   "MariMain demoUrl mismatch"
 );
-assert.equal(OTHER_PROJECTS.length, 3, "Should have 3 other projects");
 
 assert.equal(COUNTERS.length, 4, "Should have 4 counter configs");
-for (const c of COUNTERS) {
-  assert.ok(c.value === null || typeof c.value === "number", `Counter ${c.key} must be null or number`);
-}
+assert.deepEqual(
+  COUNTERS.map((c) => c.value),
+  [4, 2, 80, 5],
+  "COUNTERS values must match [4, 2, 80, 5]"
+);
 
 const navMatches = html.match(/<li><a href="#/g) || [];
 assert.equal(navMatches.length, 5, "Navigation should have 5 items");
-assert.ok(html.includes("Data contoh untuk edukasi; rujuk peraturan resmi ANRI/instansi."));
 assert.ok(html.includes("Ryo Praditya Hendrinata, S.Pd."));
-
-const careerGoalRe = /profesi Arsiparis|Persiapan Fungsional Arsiparis|calon arsiparis/i;
-assert.ok(!careerGoalRe.test(html), "Career goal phrasing still present in index.html");
-assert.ok(!careerGoalRe.test(dataJs), "Career goal phrasing still present in js/data.js");
 
 const forbiddenPublicTerms = [/\butang\b/i, /\bcicilan\b/i, /\bkreditor\b/i, /\b2002\b/];
 for (const re of forbiddenPublicTerms) {
@@ -108,12 +107,28 @@ for (const re of forbiddenPublicTerms) {
   assert.ok(!re.test(appJs), `Forbidden sensitive term ${re} found in js/app.js`);
 }
 
-// 3. Verify Lab Arsip classification integrity
-const bucketCodes = new Set(LAB_BUCKETS.map((b) => b.code));
-assert.ok(LAB_DOCUMENTS.length >= 6, "Should have at least 6 sample documents");
-for (const doc of LAB_DOCUMENTS) {
-  assert.ok(bucketCodes.has(doc.correctBucket), `Invalid bucket ${doc.correctBucket} in ${doc.id}`);
-  assert.ok(doc.sampleCode && doc.retentionNote, `Missing sampleCode or retentionNote in ${doc.id}`);
+const legacyArchivistRe = /ARS-RPH|SRIKANDI|UU No\. 43|Ruang Arsip Digital|MariMain Couple/i;
+for (const [label, content] of [
+  ["index.html", html],
+  ["js/data.js", dataJs],
+  ["js/app.js", appJs],
+  ["README.md", readme]
+]) {
+  assert.ok(!legacyArchivistRe.test(content), `Legacy archivist/casual reference found in ${label}`);
+}
+
+const allText = html + "\n" + dataJs;
+for (const token of ["Lab Statistik", "UU No. 16", "GSBPM", "Perpres No. 39", "653.621", "72,67"]) {
+  assert.ok(allText.includes(token), `Missing expected BPS/statistics token "${token}"`);
+}
+
+// 3. Verify Lab Statistik validation simulation integrity
+const decisionCodes = new Set(LAB_DECISIONS.map((d) => d.code));
+assert.equal(LAB_DECISIONS.length, 3, "Should have 3 validation decisions");
+assert.ok(LAB_CASES.length >= 6, "Should have at least 6 respondent validation cases");
+for (const item of LAB_CASES) {
+  assert.ok(decisionCodes.has(item.correctDecision), `Invalid decision ${item.correctDecision} in ${item.id}`);
+  assert.ok(item.ruleCode && item.explanation, `Missing ruleCode or explanation in ${item.id}`);
 }
 
 // 4. Verify Quiz integrity
@@ -125,13 +140,13 @@ for (const [idx, item] of LAB_QUIZ.entries()) {
 }
 
 // 5. Verify Competencies, Timeline, Learning Board, Profile
-assert.equal(COMPETENCIES.length, 4, "Must map 4 core tasks of JF Arsiparis");
+assert.equal(COMPETENCIES.length, 4, "Must map 4 stages of BPS statistical workflow");
 assert.ok(TIMELINE.length >= 4, "Timeline should have at least 4 entries");
 assert.ok(LEARNING_BOARD.done.length > 0 && LEARNING_BOARD.inProgress.length > 0 && LEARNING_BOARD.planned.length > 0);
 assert.ok(STUDY_NOTES.length >= 3);
 assert.ok(PROFILE.name.includes("Ryo Praditya Hendrinata"));
 
-// 6. Verify SEO, meta, OG, CV placeholder, and assets
+// 6. Verify SEO, meta, OG, CV, and assets
 const requiredHeadTokens = [
   'rel="canonical"',
   'property="og:image"',
@@ -161,6 +176,7 @@ const requiredFiles = [
 for (const rel of requiredFiles) {
   assert.ok(fs.existsSync(path.join(rootDir, rel)), `Missing required file ${rel}`);
 }
+
 const pdfBuf = fs.readFileSync(path.join(rootDir, "assets/CV-Ryo-Praditya.pdf"));
 const pdfLatin = pdfBuf.toString("latin1");
 assert.equal(pdfLatin.slice(0, 4), "%PDF", "CV must be a valid PDF file");
@@ -168,12 +184,6 @@ assert.ok(pdfBuf.length < 500000, "CV PDF should stay under 500 KB");
 for (const bad of ["0821761016301", "Giriwinangun", "HENRINATA", "Excell", "Matemaatika"]) {
   assert.ok(!pdfLatin.includes(bad), `Forbidden sensitive/typo string "${bad}" found in CV PDF`);
 }
-
-assert.deepEqual(
-  COUNTERS.map((c) => c.value),
-  [4, 2, 80, 5],
-  "COUNTERS values must match [4, 2, 80, 5]"
-);
 
 assert.equal(
   PROFILE.linkedinUrl,

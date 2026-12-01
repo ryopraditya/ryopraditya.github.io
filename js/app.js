@@ -4,8 +4,8 @@ import {
   COMPETENCIES,
   PROJECTS,
   OTHER_PROJECTS,
-  LAB_BUCKETS,
-  LAB_DOCUMENTS,
+  LAB_DECISIONS,
+  LAB_CASES,
   LAB_QUIZ,
   TIMELINE,
   LEARNING_BOARD,
@@ -116,7 +116,7 @@ function renderProfile() {
   }
 }
 
-/* 3. Competency Map (4 Tugas Pokok Arsiparis) */
+/* 3. Competency Map (4 Tahap Kerja Statistik Resmi) */
 function initCompetencies() {
   const tablist = document.getElementById("comp-tablist");
   const panel = document.getElementById("comp-panel");
@@ -206,9 +206,12 @@ function initProjects() {
     </article>`
   ).join("");
 
-  document.getElementById("other-projects").innerHTML = OTHER_PROJECTS.map(
-    (o) => `<li><span class="chip">${escapeHtml(o.code)}</span> <strong>${escapeHtml(o.name)}</strong>: ${escapeHtml(o.desc)}</li>`
-  ).join("");
+  document.getElementById("other-projects").innerHTML = OTHER_PROJECTS.map((o) => {
+    const link = o.demoUrl
+      ? ` — <a href="${escapeHtml(o.demoUrl)}" target="_blank" rel="noopener noreferrer">Buka Demo</a>`
+      : "";
+    return `<li><span class="chip">${escapeHtml(o.code)}</span> <strong>${escapeHtml(o.name)}</strong>: ${escapeHtml(o.desc)}${link}</li>`;
+  }).join("");
 
   function openModal(projectId, triggerEl) {
     const proj = PROJECTS.find((item) => item.id === projectId);
@@ -226,13 +229,13 @@ function initProjects() {
         <p>${escapeHtml(proj.caseStudy.solution)}</p>
       </div>
       <div class="case-block">
-        <h3>3. Alur Pengelolaan Informasi</h3>
+        <h3>3. Rincian Proses / Hasil</h3>
         <ul>
           ${proj.caseStudy.workflow.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
         </ul>
       </div>
       <div class="case-block">
-        <h3>4. Dampak &amp; Kepatuhan Privasi</h3>
+        <h3>4. Dampak &amp; Sumber / Privasi</h3>
         <p>${escapeHtml(proj.caseStudy.impact)}</p>
       </div>
     `;
@@ -257,8 +260,8 @@ function initProjects() {
   });
 }
 
-/* 5. Lab Arsip Interactive (Game Tata Arsip UPT Kehutanan + Kuis SRIKANDI/UU 43) */
-function initLabArsip() {
+/* 5. Lab Statistik Interactive (Simulasi Validasi Pencacahan + Kuis Statistik Resmi & GSBPM) */
+function initLabStatistik() {
   const btnSort = document.getElementById("tab-btn-sort");
   const btnQuiz = document.getElementById("tab-btn-quiz");
   const viewSort = document.getElementById("lab-view-sort");
@@ -278,8 +281,8 @@ function initLabArsip() {
     viewSort.hidden = true;
   });
 
-  // --- Simulation 1: Game Klasifikasi "Tata Arsip UPT Kehutanan" ---
-  const sortState = {
+  // --- Simulasi 1: Validasi Data Pencacahan (Editing & Cleaning) ---
+  const valState = {
     index: 0,
     score: 0,
     streak: 0,
@@ -287,121 +290,121 @@ function initLabArsip() {
     lastResult: null
   };
 
-  function renderSortGame() {
-    if (sortState.index >= LAB_DOCUMENTS.length) {
+  function renderValidationSim() {
+    if (valState.index >= LAB_CASES.length) {
       viewSort.innerHTML = `
         <div class="doc-card-stage" style="text-align: center;">
-          <span class="stamp-badge" style="margin-bottom: 12px;">PEMBERKASAN SELESAI</span>
-          <h3>Seluruh ${LAB_DOCUMENTS.length} Berkas Telah Diklasifikasikan!</h3>
+          <span class="stamp-badge" style="margin-bottom: 12px;">VALIDASI SELESAI</span>
+          <h3>Seluruh ${LAB_CASES.length} Isian Responden Telah Diperiksa!</h3>
           <p style="font-size: 1.05rem; margin-bottom: 18px;">
-            Skor Ketepatan Anda: <strong>${sortState.score} / ${LAB_DOCUMENTS.length}</strong> berkas tepat sasaran.
+            Skor Ketepatan Validasi Anda: <strong>${valState.score} / ${LAB_CASES.length}</strong> kasus tepat.
           </p>
-          <button type="button" class="btn btn-primary" id="reset-sort-btn">Ulangi Simulasi Pemberkasan</button>
+          <button type="button" class="btn btn-primary" id="reset-sort-btn">Ulangi Simulasi Validasi</button>
         </div>
         <p class="lab-disclaimer">
-          *Catatan: Kode klasifikasi dan angka retensi di atas bersifat simulasi edukatif mengacu pola umum ketatausahaan &amp; fungsi teknis kehutanan. Pelaksanaan kedinasan wajib merujuk Peraturan/Keputusan Klasifikasi Arsip &amp; JRA resmi Kementerian Kehutanan serta ANRI.
+          *Catatan: Kasus isian responden di atas bersifat simulasi edukatif untuk melatih logika Hard Edit &amp; Soft Edit sebelum data masuk tahap pengolahan.
         </p>
       `;
       document.getElementById("reset-sort-btn").addEventListener("click", () => {
-        sortState.index = 0;
-        sortState.score = 0;
-        sortState.streak = 0;
-        sortState.answered = false;
-        sortState.lastResult = null;
-        renderSortGame();
+        valState.index = 0;
+        valState.score = 0;
+        valState.streak = 0;
+        valState.answered = false;
+        valState.lastResult = null;
+        renderValidationSim();
       });
       return;
     }
 
-    const doc = LAB_DOCUMENTS[sortState.index];
+    const item = LAB_CASES[valState.index];
     viewSort.innerHTML = `
       <div class="lab-hud">
-        <strong>Pilih map kode klasifikasi yang paling tepat untuk naskah berikut:</strong>
+        <strong>Tentukan status pemeriksaan (editing) untuk contoh isian responden berikut:</strong>
         <div class="hud-stats">
-          <span class="hud-pill">Berkas: ${sortState.index + 1}/${LAB_DOCUMENTS.length}</span>
-          <span class="hud-pill">Skor: ${sortState.score}</span>
-          <span class="hud-pill">Beruntun: ${sortState.streak}x</span>
+          <span class="hud-pill">Kasus: ${valState.index + 1}/${LAB_CASES.length}</span>
+          <span class="hud-pill">Skor: ${valState.score}</span>
+          <span class="hud-pill">Beruntun: ${valState.streak}x</span>
         </div>
       </div>
 
       <div class="doc-card-stage">
         <div class="doc-meta-line">
-          <span>ASAL UNIT: ${escapeHtml(doc.origin)}</span>
+          <span>INSTRUMEN: ${escapeHtml(item.instrument)}</span>
           <span>•</span>
-          <span>AKSES: ${escapeHtml(doc.security)}</span>
+          <span>FOKUS CEK: ${escapeHtml(item.ruleHint)}</span>
         </div>
-        <h3 class="doc-title-active">“${escapeHtml(doc.title)}”</h3>
+        <h3 class="doc-title-active">“${escapeHtml(item.summary)}”</h3>
       </div>
 
       <div class="bucket-grid">
-        ${LAB_BUCKETS.map(
-          (b) => `
+        ${LAB_DECISIONS.map(
+          (d) => `
           <button
             type="button"
             class="bucket-btn"
-            data-bucket="${escapeHtml(b.code)}"
-            ${sortState.answered ? "disabled" : ""}
+            data-decision="${escapeHtml(d.code)}"
+            ${valState.answered ? "disabled" : ""}
           >
-            <span class="bucket-code">MAP [${escapeHtml(b.code)}]</span>
-            <span class="bucket-name">${escapeHtml(b.name)}</span>
-            <span style="font-size: 0.8rem; color: var(--ink-muted);">${escapeHtml(b.desc)}</span>
+            <span class="bucket-code">STATUS [${escapeHtml(d.code)}]</span>
+            <span class="bucket-name">${escapeHtml(d.name)}</span>
+            <span style="font-size: 0.8rem; color: var(--ink-muted);">${escapeHtml(d.desc)}</span>
           </button>`
         ).join("")}
       </div>
 
       ${
-        sortState.lastResult
+        valState.lastResult
           ? `
-        <div class="lab-feedback ${sortState.lastResult.ok ? "correct" : "wrong"}">
+        <div class="lab-feedback ${valState.lastResult.ok ? "correct" : "wrong"}">
           <strong>${
-            sortState.lastResult.ok
-              ? "✓ Tepat! Berkas masuk ke map yang benar."
-              : `✕ Kurang tepat. Berkas ini seharusnya masuk ke Map [${escapeHtml(doc.correctBucket)}].`
+            valState.lastResult.ok
+              ? "✓ Tepat! Keputusan pemeriksaan sesuai aturan validasi."
+              : `✕ Kurang tepat. Kasus ini berstatus [${escapeHtml(item.correctDecision)}].`
           }</strong>
           <p style="margin: 6px 0 12px;">
-            Contoh Kode Berkas: <code>${escapeHtml(doc.sampleCode)}</code> — ${escapeHtml(doc.retentionNote)}
+            Kaidah: <code>${escapeHtml(item.ruleCode)}</code> — ${escapeHtml(item.explanation)}
           </p>
           <button type="button" class="btn btn-primary" id="next-sort-btn">
-            ${sortState.index + 1 < LAB_DOCUMENTS.length ? "Berkas Berikutnya →" : "Lihat Hasil Akhir →"}
+            ${valState.index + 1 < LAB_CASES.length ? "Kasus Berikutnya →" : "Lihat Hasil Akhir →"}
           </button>
         </div>`
           : ""
       }
 
       <p class="lab-disclaimer">
-        *Ilustrasi edukatif berbasis pola klasifikasi fungsi umum (KP, KU, PR, HK) &amp; fungsi teknis UPT Kehutanan (DAS/RHL); praktik resmi mengacu regulasi instansi &amp; JRA yang berlaku.
+        *Ilustrasi edukatif pemeriksaan data pencacahan (editing &amp; cleaning); praktik resmi mengacu buku pedoman pencacah &amp; pengawas BPS.
       </p>
     `;
 
-    viewSort.querySelectorAll("[data-bucket]").forEach((btn) => {
+    viewSort.querySelectorAll("[data-decision]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (sortState.answered) return;
-        const chosen = btn.getAttribute("data-bucket");
-        const ok = chosen === doc.correctBucket;
-        sortState.answered = true;
+        if (valState.answered) return;
+        const chosen = btn.getAttribute("data-decision");
+        const ok = chosen === item.correctDecision;
+        valState.answered = true;
         if (ok) {
-          sortState.score += 1;
-          sortState.streak += 1;
+          valState.score += 1;
+          valState.streak += 1;
         } else {
-          sortState.streak = 0;
+          valState.streak = 0;
         }
-        sortState.lastResult = { ok, chosen };
-        renderSortGame();
+        valState.lastResult = { ok, chosen };
+        renderValidationSim();
       });
     });
 
     const nextBtn = document.getElementById("next-sort-btn");
     if (nextBtn) {
       nextBtn.addEventListener("click", () => {
-        sortState.index += 1;
-        sortState.answered = false;
-        sortState.lastResult = null;
-        renderSortGame();
+        valState.index += 1;
+        valState.answered = false;
+        valState.lastResult = null;
+        renderValidationSim();
       });
     }
   }
 
-  // --- Simulation 2: Kuis Kearsipan Dasar & SRIKANDI ---
+  // --- Simulasi 2: Kuis Statistik Resmi & GSBPM ---
   const quizState = {
     index: 0,
     score: 0,
@@ -413,9 +416,9 @@ function initLabArsip() {
       viewQuiz.innerHTML = `
         <div class="doc-card-stage" style="text-align: center;">
           <span class="stamp-badge orange" style="margin-bottom: 12px;">EVALUASI SELESAI</span>
-          <h3>Skor Kuis Kearsipan &amp; SRIKANDI: ${quizState.score} / ${LAB_QUIZ.length}</h3>
+          <h3>Skor Kuis Statistik Resmi &amp; GSBPM: ${quizState.score} / ${LAB_QUIZ.length}</h3>
           <p style="color: var(--ink-muted); margin-bottom: 18px;">
-            Materi mencakup UU No. 43/2009, PP No. 28/2012, instrumen JRA, penyusutan arsip, hingga autentikasi TTE BSrE pada SRIKANDI.
+            Materi mencakup UU No. 16/1997 tentang Statistik, Perpres No. 39/2019 (Satu Data Indonesia), 8 fase GSBPM, serta Hard Edit vs Soft Edit.
           </p>
           <button type="button" class="btn btn-primary" id="reset-quiz-btn">Kerjakan Ulang Kuis</button>
         </div>
@@ -434,7 +437,7 @@ function initLabArsip() {
 
     viewQuiz.innerHTML = `
       <div class="lab-hud">
-        <strong>Uji Pemahaman Regulasi Kearsipan &amp; SRIKANDI</strong>
+        <strong>Uji Pemahaman Regulasi Statistik Resmi &amp; GSBPM</strong>
         <div class="hud-stats">
           <span class="hud-pill">Soal: ${quizState.index + 1}/${LAB_QUIZ.length}</span>
           <span class="hud-pill">Benar: ${quizState.score}</span>
@@ -501,7 +504,7 @@ function initLabArsip() {
     }
   }
 
-  renderSortGame();
+  renderValidationSim();
   renderQuiz();
 }
 
@@ -573,7 +576,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProfile();
   initCompetencies();
   initProjects();
-  initLabArsip();
+  initLabStatistik();
   renderTimelineAndLearning();
   initContactForm();
 });
